@@ -1,0 +1,1997 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>👫 Ultimate Friends Quiz - Funny Games Arena</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --friends-blue: #2196f3;
+            --friends-green: #4caf50;
+            --friends-yellow: #ffeb3b;
+            --friends-orange: #ff9800;
+            --friends-purple: #9c27b0;
+            --friends-pink: #e91e63;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #bbdefb, #80deea);
+            min-height: 100vh;
+            color: #333;
+            overflow-x: hidden;
+        }
+        
+        .navigation {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            z-index: 1000;
+        }
+        
+        .back-btn {
+            color: white;
+            text-decoration: none;
+            background: rgba(0, 0, 0, 0.5);
+            padding: 12px 25px;
+            border-radius: 50px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s ease;
+        }
+        
+        .back-btn:hover {
+            background: rgba(0, 0, 0, 0.7);
+            transform: translateX(-5px);
+            text-decoration: none;
+            color: white;
+        }
+        
+        .game-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            text-align: center;
+        }
+        
+        .game-header {
+            margin-bottom: 40px;
+        }
+        
+        h1 {
+            font-size: 4rem;
+            margin-bottom: 10px;
+            background: linear-gradient(90deg, var(--friends-blue), var(--friends-green));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .subtitle {
+            font-size: 1.5rem;
+            color: #666;
+            margin-bottom: 30px;
+        }
+        
+        .friends-icons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 20px 0;
+            font-size: 2.5rem;
+            flex-wrap: wrap;
+        }
+        
+        .friend-icon {
+            animation: bounce 2s infinite;
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.9);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        .game-card {
+            background: white;
+            border-radius: 30px;
+            padding: 50px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.1);
+            margin-bottom: 40px;
+            border: 5px solid rgba(33, 150, 243, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .game-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, transparent, rgba(33, 150, 243, 0.05), transparent);
+            z-index: 0;
+        }
+        
+        /* Setup Screen */
+        .setup-container {
+            padding: 30px;
+            background: rgba(33, 150, 243, 0.05);
+            border-radius: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .player-inputs {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+        
+        .player-input-wrapper {
+            position: relative;
+        }
+        
+        .player-input {
+            padding: 18px 25px;
+            border-radius: 15px;
+            border: 3px solid var(--friends-blue);
+            font-size: 1.2rem;
+            width: 100%;
+            transition: all 0.3s ease;
+            background: white;
+            font-weight: 500;
+        }
+        
+        .player-input:focus {
+            outline: none;
+            border-color: var(--friends-green);
+            box-shadow: 0 5px 15px rgba(33, 150, 243, 0.2);
+            transform: translateY(-5px);
+        }
+        
+        .player-input::placeholder {
+            color: #999;
+        }
+        
+        /* Game Modes */
+        .game-modes {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+        
+        .mode-btn {
+            padding: 15px 30px;
+            border: 3px solid transparent;
+            border-radius: 15px;
+            background: rgba(255, 255, 255, 0.9);
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            min-width: 200px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .mode-btn.active {
+            border-color: var(--friends-blue);
+            background: rgba(33, 150, 243, 0.1);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .mode-btn:hover:not(.active) {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .mode-icon {
+            font-size: 2rem;
+        }
+        
+        /* Player Cards */
+        .players-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin: 40px 0;
+        }
+        
+        .player-card {
+            background: linear-gradient(145deg, #ffffff, #f5f5f5);
+            border-radius: 20px;
+            padding: 25px;
+            border: 4px solid;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .player-card.current-turn {
+            animation: pulseBorder 2s infinite;
+            border-color: var(--friends-green) !important;
+            transform: scale(1.05);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+        }
+        
+        @keyframes pulseBorder {
+            0%, 100% { border-color: var(--friends-green); }
+            50% { border-color: var(--friends-blue); }
+        }
+        
+        .player-card:nth-child(1) {
+            border-color: var(--friends-blue);
+        }
+        
+        .player-card:nth-child(2) {
+            border-color: var(--friends-green);
+        }
+        
+        .player-card:nth-child(3) {
+            border-color: var(--friends-orange);
+        }
+        
+        .player-card:nth-child(4) {
+            border-color: var(--friends-purple);
+        }
+        
+        .player-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+        
+        .player-icon {
+            font-size: 3.5rem;
+            margin-bottom: 15px;
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            background: linear-gradient(145deg, var(--friends-blue), var(--friends-green));
+            color: white;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .player-name {
+            font-size: 1.8rem;
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: #333;
+        }
+        
+        .player-score {
+            font-size: 3rem;
+            font-weight: bold;
+            color: var(--friends-blue);
+            margin-bottom: 10px;
+            display: block;
+        }
+        
+        .player-stats {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 15px;
+            font-size: 0.9rem;
+            color: #666;
+        }
+        
+        .stat-item {
+            text-align: center;
+        }
+        
+        .stat-value {
+            display: block;
+            font-weight: bold;
+            color: #333;
+            font-size: 1.2rem;
+        }
+        
+        /* Score Board */
+        .score-board {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin: 40px 0;
+            flex-wrap: wrap;
+            padding: 30px;
+            background: rgba(33, 150, 243, 0.05);
+            border-radius: 20px;
+        }
+        
+        .score-item {
+            text-align: center;
+            min-width: 150px;
+        }
+        
+        .score-value {
+            font-size: 3.5rem;
+            font-weight: bold;
+            color: var(--friends-green);
+            display: block;
+            line-height: 1;
+            text-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .score-label {
+            font-size: 1.2rem;
+            color: #666;
+            margin-top: 10px;
+        }
+        
+        /* Quiz Container */
+        .quiz-container {
+            background: linear-gradient(135deg, rgba(33, 150, 243, 0.1), rgba(76, 175, 80, 0.1));
+            border-radius: 20px;
+            padding: 40px;
+            margin: 30px 0;
+            text-align: left;
+            position: relative;
+            border: 3px solid rgba(33, 150, 243, 0.3);
+        }
+        
+        .question-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        
+        .question-number {
+            color: var(--friends-blue);
+            font-size: 1.3rem;
+            font-weight: bold;
+            background: white;
+            padding: 10px 25px;
+            border-radius: 50px;
+            display: inline-block;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .question-difficulty {
+            color: white;
+            font-size: 1rem;
+            font-weight: bold;
+            padding: 8px 20px;
+            border-radius: 50px;
+            display: inline-block;
+        }
+        
+        .difficulty-easy {
+            background: var(--friends-green);
+        }
+        
+        .difficulty-medium {
+            background: var(--friends-orange);
+        }
+        
+        .difficulty-hard {
+            background: var(--friends-pink);
+        }
+        
+        .question-category {
+            color: var(--friends-purple);
+            font-size: 1.1rem;
+            font-weight: bold;
+        }
+        
+        .question-text {
+            font-size: 2.2rem;
+            margin: 30px 0;
+            color: #333;
+            min-height: 140px;
+            line-height: 1.4;
+            font-weight: 600;
+        }
+        
+        .question-points {
+            font-size: 1.4rem;
+            color: var(--friends-green);
+            font-weight: bold;
+            margin-top: 20px;
+        }
+        
+        /* Options Container */
+        .options-container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 15px;
+            margin: 40px 0;
+        }
+        
+        .option {
+            background: white;
+            border: 3px solid #ddd;
+            border-radius: 15px;
+            padding: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1.3rem;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .option::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            transition: left 0.5s;
+        }
+        
+        .option:hover::before {
+            left: 100%;
+        }
+        
+        .option:hover {
+            background: #f5f5f5;
+            border-color: var(--friends-blue);
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        .option.selected {
+            background: var(--friends-blue);
+            color: white;
+            border-color: var(--friends-blue);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(33, 150, 243, 0.3);
+        }
+        
+        .option.correct {
+            background: var(--friends-green);
+            color: white;
+            border-color: var(--friends-green);
+            animation: correctPulse 0.5s;
+        }
+        
+        @keyframes correctPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        .option.incorrect {
+            background: #ff5252;
+            color: white;
+            border-color: #ff5252;
+        }
+        
+        .option-letter {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: #eee;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.5rem;
+            flex-shrink: 0;
+            transition: all 0.3s ease;
+        }
+        
+        .option.selected .option-letter {
+            background: white;
+            color: var(--friends-blue);
+        }
+        
+        .option.correct .option-letter {
+            background: white;
+            color: var(--friends-green);
+        }
+        
+        .option-text {
+            flex: 1;
+        }
+        
+        /* Timer */
+        .timer-container {
+            margin: 40px 0;
+            padding: 25px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .timer {
+            font-size: 4.5rem;
+            font-weight: bold;
+            margin: 20px 0;
+            font-family: 'Courier New', monospace;
+            background: linear-gradient(90deg, var(--friends-blue), var(--friends-green));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .timer.warning {
+            animation: pulse 1s infinite;
+            color: #ff5722;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        
+        .timer-bonus {
+            color: #666;
+            font-size: 1.1rem;
+            margin-top: 10px;
+        }
+        
+        /* Controls */
+        .controls {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 40px 0;
+        }
+        
+        .control-btn {
+            padding: 20px;
+            border: none;
+            border-radius: 15px;
+            font-size: 1.3rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            min-height: 80px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .control-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            transition: left 0.5s;
+        }
+        
+        .control-btn:hover::before {
+            left: 100%;
+        }
+        
+        .start-btn {
+            background: linear-gradient(145deg, var(--friends-green), #2e7d32);
+            color: white;
+            box-shadow: 0 10px 0 #1b5e20, 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        .start-btn:hover {
+            transform: translateY(5px);
+            box-shadow: 0 5px 0 #1b5e20, 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        .submit-btn {
+            background: linear-gradient(145deg, var(--friends-blue), #0d47a1);
+            color: white;
+            box-shadow: 0 10px 0 #0d47a1, 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        .submit-btn:hover {
+            transform: translateY(5px);
+            box-shadow: 0 5px 0 #0d47a1, 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        .next-btn {
+            background: linear-gradient(145deg, #ff9800, #f57c00);
+            color: white;
+            box-shadow: 0 10px 0 #e65100, 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        .next-btn:hover {
+            transform: translateY(5px);
+            box-shadow: 0 5px 0 #e65100, 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        .skip-btn {
+            background: linear-gradient(145deg, #9c27b0, #7b1fa2);
+            color: white;
+            box-shadow: 0 10px 0 #6a1b9a, 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        .skip-btn:hover {
+            transform: translateY(5px);
+            box-shadow: 0 5px 0 #6a1b9a, 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        /* End Screen */
+        .end-screen-content {
+            background: linear-gradient(135deg, rgba(33, 150, 243, 0.1), rgba(76, 175, 80, 0.1));
+            border-radius: 20px;
+            padding: 40px;
+            margin: 30px 0;
+        }
+        
+        .winner-crown {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            animation: bounce 2s infinite;
+        }
+        
+        .final-scores {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin: 40px 0;
+        }
+        
+        .final-player-card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            border: 4px solid;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .final-player-card.winner {
+            border-color: var(--friends-yellow);
+            background: linear-gradient(145deg, #fff9c4, #fff59d);
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+        }
+        
+        .winner-badge {
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            background: var(--friends-yellow);
+            color: #333;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .player-rank {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .player-stats-summary {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 20px;
+            font-size: 0.9rem;
+            color: #666;
+        }
+        
+        /* Achievement Badges */
+        .achievements-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 40px 0;
+            flex-wrap: wrap;
+        }
+        
+        .achievement {
+            width: 100px;
+            height: 100px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            position: relative;
+            border: 4px solid transparent;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        .achievement.locked {
+            opacity: 0.3;
+            filter: grayscale(1);
+        }
+        
+        .achievement.unlocked {
+            border-color: var(--friends-yellow);
+            transform: scale(1.1);
+        }
+        
+        .achievement-tooltip {
+            position: absolute;
+            bottom: 120%;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0, 0, 0, 0.9);
+            color: white;
+            padding: 10px 15px;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            white-space: nowrap;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s;
+            z-index: 100;
+        }
+        
+        .achievement:hover .achievement-tooltip {
+            opacity: 1;
+        }
+        
+        /* Instructions */
+        .instructions {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 40px;
+            margin-top: 40px;
+            text-align: left;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .instructions h3 {
+            color: var(--friends-blue);
+            margin-bottom: 25px;
+            text-align: center;
+            font-size: 2rem;
+        }
+        
+        .instructions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+        
+        .instruction-item {
+            background: rgba(33, 150, 243, 0.05);
+            padding: 20px;
+            border-radius: 15px;
+            border-left: 5px solid var(--friends-blue);
+        }
+        
+        .instruction-item h4 {
+            color: var(--friends-blue);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            .game-card {
+                padding: 30px;
+            }
+            
+            .question-text {
+                font-size: 1.8rem;
+            }
+            
+            .timer {
+                font-size: 3.5rem;
+            }
+            
+            .players-container, .final-scores {
+                grid-template-columns: 1fr;
+            }
+            
+            .player-inputs {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="navigation">
+        <a href="/" class="back-btn">
+            <i class="fas fa-arrow-left"></i> Back to Hub
+        </a>
+    </div>
+    
+    <div class="game-container">
+        <div class="game-header">
+            <h1>👫 Ultimate Friends Quiz</h1>
+            <p class="subtitle">Test your friendship knowledge and see who knows the squad best! 🤝</p>
+            
+            <div class="friends-icons">
+                <div class="friend-icon" style="animation-delay: 0s;">👬</div>
+                <div class="friend-icon" style="animation-delay: 0.2s;">👭</div>
+                <div class="friend-icon" style="animation-delay: 0.4s;">👫</div>
+                <div class="friend-icon" style="animation-delay: 0.6s;">🤝</div>
+                <div class="friend-icon" style="animation-delay: 0.8s;">💞</div>
+                <div class="friend-icon" style="animation-delay: 1s;">👥</div>
+                <div class="friend-icon" style="animation-delay: 1.2s;">🎉</div>
+            </div>
+        </div>
+        
+        <div class="game-card">
+            <!-- Setup Screen -->
+            <div id="setup-screen">
+                <h2 style="color: var(--friends-blue); margin-bottom: 30px;">Assemble Your Squad! 🎮</h2>
+                <p style="font-size: 1.3rem; margin-bottom: 40px; color: #666;">
+                    Enter your friends' names and get ready for the ultimate friendship test!
+                </p>
+                
+                <div class="setup-container">
+                    <h3 style="color: var(--friends-green); margin-bottom: 20px;">Player Names</h3>
+                    <div class="player-inputs">
+                        <div class="player-input-wrapper">
+                            <input type="text" class="player-input" id="player1" placeholder="👑 Friend 1 (You)" value="Alex" required>
+                        </div>
+                        <div class="player-input-wrapper">
+                            <input type="text" class="player-input" id="player2" placeholder="✨ Friend 2" value="Jordan" required>
+                        </div>
+                        <div class="player-input-wrapper">
+                            <input type="text" class="player-input" id="player3" placeholder="🌟 Friend 3" value="Taylor" required>
+                        </div>
+                        <div class="player-input-wrapper">
+                            <input type="text" class="player-input" id="player4" placeholder="🎭 Friend 4 (Optional)" value="Riley">
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Game Modes -->
+                <div class="setup-container">
+                    <h3 style="color: var(--friends-green); margin-bottom: 20px;">Game Mode</h3>
+                    <div class="game-modes">
+                        <button class="mode-btn active" onclick="setGameMode('classic')" data-mode="classic">
+                            <div class="mode-icon">🏆</div>
+                            Classic Quiz
+                            <div style="font-size: 0.9rem; font-weight: normal; color: #666;">Turn-based, 30s per question</div>
+                        </button>
+                        <button class="mode-btn" onclick="setGameMode('timed')" data-mode="timed">
+                            <div class="mode-icon">⏱️</div>
+                            Timed Battle
+                            <div style="font-size: 0.9rem; font-weight: normal; color: #666;">Race against the clock</div>
+                        </button>
+                        <button class="mode-btn" onclick="setGameMode('team')" data-mode="team">
+                            <div class="mode-icon">👥</div>
+                            Team Mode
+                            <div style="font-size: 0.9rem; font-weight: normal; color: #666;">Two teams compete</div>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Difficulty -->
+                <div class="setup-container">
+                    <h3 style="color: var(--friends-green); margin-bottom: 20px;">Quiz Difficulty</h3>
+                    <select id="difficulty" class="player-input" style="max-width: 300px; margin: 0 auto;">
+                        <option value="easy">Easy (5 questions)</option>
+                        <option value="medium" selected>Medium (10 questions)</option>
+                        <option value="hard">Hard (15 questions)</option>
+                        <option value="expert">Expert (20 questions)</option>
+                    </select>
+                </div>
+                
+                <!-- Current Players Display -->
+                <div class="players-container" id="setup-players">
+                    <!-- Player cards will be dynamically added -->
+                </div>
+                
+                <button class="control-btn start-btn" onclick="startGame()" style="min-width: 300px;">
+                    <i class="fas fa-users"></i> Start Quiz Challenge
+                </button>
+            </div>
+            
+            <!-- Game Screen -->
+            <div id="game-screen" style="display: none;">
+                <!-- Current Turn Indicator -->
+                <div id="turn-indicator" style="margin-bottom: 30px; padding: 15px; background: rgba(33, 150, 243, 0.1); border-radius: 15px;">
+                    <h3 style="color: var(--friends-blue); margin: 0;">
+                        <i class="fas fa-user"></i> Current Turn: <span id="current-player-name">Alex</span>
+                    </h3>
+                </div>
+                
+                <!-- Live Score Board -->
+                <div class="score-board">
+                    <div class="score-item">
+                        <span class="score-value" id="player1-score">0</span>
+                        <span class="score-label" id="player1-name-label">Alex</span>
+                    </div>
+                    <div class="score-item">
+                        <span class="score-value" id="player2-score">0</span>
+                        <span class="score-label" id="player2-name-label">Jordan</span>
+                    </div>
+                    <div class="score-item">
+                        <span class="score-value" id="player3-score">0</span>
+                        <span class="score-label" id="player3-name-label">Taylor</span>
+                    </div>
+                    <div class="score-item">
+                        <span class="score-value" id="player4-score">0</span>
+                        <span class="score-label" id="player4-name-label">Riley</span>
+                    </div>
+                </div>
+                
+                <!-- Quiz Question -->
+                <div class="quiz-container">
+                    <div class="question-header">
+                        <div class="question-number" id="question-number">Question 1/10</div>
+                        <div class="question-difficulty difficulty-medium" id="question-difficulty">Medium</div>
+                    </div>
+                    
+                    <div class="question-category" id="question-category">Friendship Basics</div>
+                    
+                    <div class="question-text" id="question-text">
+                        What's the best way to settle an argument between friends?
+                    </div>
+                    
+                    <div class="options-container" id="options-container">
+                        <!-- Options will be inserted here -->
+                    </div>
+                    
+                    <div class="question-points" id="question-points">🎯 Points: 10</div>
+                </div>
+                
+                <!-- Timer -->
+                <div class="timer-container">
+                    <div style="color: #666; margin-bottom: 10px; font-size: 1.1rem;">
+                        <i class="fas fa-hourglass-half"></i> Time remaining:
+                    </div>
+                    <div class="timer" id="timer">30</div>
+                    <div class="timer-bonus" id="timer-bonus">
+                        <i class="fas fa-bolt"></i> Bonus: <span id="time-bonus">+5</span> points for quick answer
+                    </div>
+                </div>
+                
+                <!-- Controls -->
+                <div class="controls">
+                    <button class="control-btn skip-btn" onclick="skipQuestion()" id="skip-btn">
+                        <i class="fas fa-forward"></i> Skip Question
+                    </button>
+                    <button class="control-btn submit-btn" onclick="submitAnswer()" id="submit-btn">
+                        <i class="fas fa-paper-plane"></i> Submit Answer
+                    </button>
+                </div>
+                
+                <!-- Players Status -->
+                <div class="players-container" id="game-players">
+                    <!-- Player status cards will be dynamically updated -->
+                </div>
+            </div>
+            
+            <!-- End Screen -->
+            <div id="end-screen" style="display: none;">
+                <h2 style="color: var(--friends-green); margin-bottom: 30px;">🏆 Quiz Complete! 🎉</h2>
+                
+                <div class="winner-crown" id="winner-crown">👑</div>
+                
+                <div style="font-size: 2rem; margin-bottom: 20px; color: var(--friends-blue);" id="winner-message">
+                    <!-- Winner message will be inserted here -->
+                </div>
+                
+                <div class="end-screen-content">
+                    <h3 style="color: var(--friends-purple); margin-bottom: 30px;">Final Results</h3>
+                    
+                    <div class="final-scores" id="final-scores">
+                        <!-- Final score cards will be inserted here -->
+                    </div>
+                    
+                    <!-- Achievements Earned -->
+                    <div id="achievements-earned" style="display: none; margin-top: 40px;">
+                        <h4 style="color: var(--friends-blue); margin-bottom: 20px; text-align: center;">
+                            <i class="fas fa-trophy"></i> Achievements Unlocked
+                        </h4>
+                        <div class="achievements-container" id="achievements-list">
+                            <!-- Achievements will be dynamically added -->
+                        </div>
+                    </div>
+                    
+                    <!-- Fun Friendship Rating -->
+                    <div style="margin: 40px 0; padding: 30px; background: rgba(255, 255, 255, 0.9); border-radius: 20px;">
+                        <h4 style="color: var(--friends-green); margin-bottom: 15px; text-align: center;">
+                            Your Squad Friendship Rating
+                        </h4>
+                        <div style="font-size: 3rem; color: var(--friends-blue); text-align: center;" id="friendship-rating">
+                            🤝 85%
+                        </div>
+                        <div style="color: #666; text-align: center; margin-top: 10px;" id="friendship-message">
+                            You guys are an amazing squad! Keep those friendships strong! 💪
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="controls">
+                    <button class="control-btn start-btn" onclick="startGame()">
+                        <i class="fas fa-redo"></i> Play Again
+                    </button>
+                    <button class="control-btn submit-btn" onclick="shareResults()">
+                        <i class="fas fa-share-alt"></i> Share Results
+                    </button>
+                    <button class="control-btn next-btn" onclick="viewAchievements()">
+                        <i class="fas fa-trophy"></i> View All Achievements
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Achievements Screen -->
+            <div id="achievements-screen" style="display: none;">
+                <h2 style="color: var(--friends-blue); margin-bottom: 30px;">🏆 All Achievements</h2>
+                <div class="achievements-container" id="all-achievements">
+                    <!-- All achievements will be displayed here -->
+                </div>
+                <button class="control-btn start-btn" onclick="backToEndScreen()" style="margin-top: 40px;">
+                    <i class="fas fa-arrow-left"></i> Back to Results
+                </button>
+            </div>
+        </div>
+        
+        <!-- Instructions -->
+        <div class="instructions">
+            <h3>How to Play 👥</h3>
+            <div class="instructions-grid">
+                <div class="instruction-item">
+                    <h4><i class="fas fa-users"></i> Game Setup</h4>
+                    <ul>
+                        <li>Enter names of 3-4 friends (you can include yourself!)</li>
+                        <li>Choose between Classic, Timed, or Team game modes</li>
+                        <li>Select difficulty: Easy, Medium, Hard, or Expert</li>
+                        <li>Each correct answer earns points based on speed</li>
+                    </ul>
+                </div>
+                
+                <div class="instruction-item">
+                    <h4><i class="fas fa-gamepad"></i> Game Modes</h4>
+                    <ul>
+                        <li><strong>Classic Quiz:</strong> Turn-based, each player answers in order</li>
+                        <li><strong>Timed Battle:</strong> Race against the clock, bonus points for speed</li>
+                        <li><strong>Team Mode:</strong> Form two teams and work together</li>
+                    </ul>
+                </div>
+                
+                <div class="instruction-item">
+                    <h4><i class="fas fa-star"></i> Question Types</h4>
+                    <ul>
+                        <li><strong>Friendship Basics:</strong> Common knowledge about friendships</li>
+                        <li><strong>Conflict Resolution:</strong> How to handle disagreements</li>
+                        <li><strong>Group Dynamics:</strong> Understanding friend group behaviors</li>
+                        <li><strong>Communication:</strong> Effective friend communication</li>
+                        <li><strong>Fun & Memories:</strong> Light-hearted friendship questions</li>
+                    </ul>
+                </div>
+                
+                <div class="instruction-item">
+                    <h4><i class="fas fa-trophy"></i> Achievements</h4>
+                    <ul>
+                        <li>Earn badges for perfect scores, streaks, and speed</li>
+                        <li>Unlock special titles for your squad</li>
+                        <li>Track your friendship knowledge progress</li>
+                        <li>Share achievements on social media</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 30px; padding-top: 20px; border-top: 2px solid rgba(33, 150, 243, 0.1);">
+                <p style="font-size: 1.2rem; color: var(--friends-green); font-weight: bold;">
+                    <i class="fas fa-heart"></i> Remember: True friendship isn't about winning, it's about having fun together!
+                    <i class="fas fa-heart"></i>
+                </p>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Enhanced Game Variables
+        let players = [];
+        let currentPlayerIndex = 0;
+        let quizQuestions = [];
+        let currentQuestionIndex = 0;
+        let selectedOption = -1;
+        let timer = 30;
+        let timerInterval;
+        let gameActive = false;
+        let gameMode = 'classic';
+        let totalQuestions = 10;
+        let achievements = [];
+        let correctAnswersCount = 0;
+        let totalGameScore = 0;
+        let questionStartTime = 0;
+        
+        // Achievements Database
+        const achievementsDatabase = [
+            { id: 'first_game', name: 'First Quiz', icon: '🎯', description: 'Complete your first quiz', unlocked: false },
+            { id: 'perfect_score', name: 'Perfect Score', icon: '💯', description: 'Answer all questions correctly', unlocked: false },
+            { id: 'speed_demon', name: 'Speed Demon', icon: '⚡', description: 'Answer 5 questions in under 5 seconds', unlocked: false },
+            { id: 'friendship_expert', name: 'Friendship Expert', icon: '👑', description: 'Score over 90%', unlocked: false },
+            { id: 'team_player', name: 'Team Player', icon: '🤝', description: 'Play in team mode', unlocked: false },
+            { id: 'quick_thinker', name: 'Quick Thinker', icon: '🧠', description: 'Answer first question correctly', unlocked: false },
+            { id: 'streak_master', name: 'Streak Master', icon: '🔥', description: '5 correct answers in a row', unlocked: false },
+            { id: 'hard_mode', name: 'Challenge Accepted', icon: '🏆', description: 'Complete hard or expert difficulty', unlocked: false },
+            { id: 'squad_goals', name: 'Squad Goals', icon: '👥', description: 'Play with 4 players', unlocked: false },
+            { id: 'social_butterfly', name: 'Social Butterfly', icon: '🦋', description: 'Share results', unlocked: false }
+        ];
+        
+        // Initialize the game
+        window.onload = function() {
+            loadAchievements();
+            updateSetupPlayers();
+            
+            console.log("👫 Welcome to Ultimate Friends Quiz!");
+            console.log("Test your friendship knowledge with your squad!");
+            
+            // Add event listeners to player inputs
+            document.querySelectorAll('.player-input').forEach(input => {
+                input.addEventListener('input', updateSetupPlayers);
+            });
+        };
+        
+        // Load achievements from localStorage
+        function loadAchievements() {
+            const savedAchievements = localStorage.getItem('friendsQuizAchievements');
+            if (savedAchievements) {
+                achievements = JSON.parse(savedAchievements);
+            } else {
+                achievements = achievementsDatabase.map(a => ({...a}));
+            }
+        }
+        
+        // Save achievements to localStorage
+        function saveAchievements() {
+            localStorage.setItem('friendsQuizAchievements', JSON.stringify(achievements));
+        }
+        
+        // Unlock achievement
+        function unlockAchievement(achievementId) {
+            const achievement = achievements.find(a => a.id === achievementId);
+            if (achievement && !achievement.unlocked) {
+                achievement.unlocked = true;
+                saveAchievements();
+                showAchievementPopup(achievement);
+            }
+        }
+        
+        // Show achievement popup
+        function showAchievementPopup(achievement) {
+            const popup = document.createElement('div');
+            popup.style.cssText = `
+                position: fixed;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                background: white;
+                padding: 30px;
+                border-radius: 20px;
+                box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+                z-index: 10000;
+                text-align: center;
+                animation: popIn 0.5s;
+                border: 5px solid var(--friends-yellow);
+                max-width: 90%;
+                width: 400px;
+            `;
+            
+            popup.innerHTML = `
+                <div style="font-size: 4rem; margin-bottom: 20px;">${achievement.icon}</div>
+                <h3 style="color: var(--friends-blue); margin-bottom: 10px;">Achievement Unlocked!</h3>
+                <h4 style="color: #333; margin-bottom: 10px;">${achievement.name}</h4>
+                <p style="color: #666; margin-bottom: 20px;">${achievement.description}</p>
+                <button onclick="this.parentElement.remove()" style="
+                    background: var(--friends-blue);
+                    color: white;
+                    border: none;
+                    padding: 10px 30px;
+                    border-radius: 10px;
+                    font-weight: bold;
+                    cursor: pointer;
+                ">Awesome! 👏</button>
+            `;
+            
+            document.body.appendChild(popup);
+            
+            // Auto-remove after 5 seconds
+            setTimeout(() => {
+                if (popup.parentElement) {
+                    popup.remove();
+                }
+            }, 5000);
+        }
+        
+        // Update setup players display
+        function updateSetupPlayers() {
+            const container = document.getElementById('setup-players');
+            container.innerHTML = '';
+            
+            // Get player names from inputs
+            const playerNames = [
+                document.getElementById('player1').value || 'Friend 1',
+                document.getElementById('player2').value || 'Friend 2',
+                document.getElementById('player3').value || 'Friend 3',
+                document.getElementById('player4').value || 'Friend 4'
+            ];
+            
+            // Filter out empty names
+            const validPlayers = playerNames.filter(name => name.trim() !== '');
+            
+            // Create player cards
+            validPlayers.forEach((name, index) => {
+                const playerCard = document.createElement('div');
+                playerCard.className = 'player-card';
+                playerCard.innerHTML = `
+                    <div class="player-icon">${getPlayerIcon(index)}</div>
+                    <div class="player-name">${name}</div>
+                    <div style="color: #666; font-size: 1.1rem;">Ready to play! 🎮</div>
+                `;
+                container.appendChild(playerCard);
+            });
+        }
+        
+        // Get player icon based on index
+        function getPlayerIcon(index) {
+            const icons = ['👑', '✨', '🌟', '🎭', '⚡', '🔥', '💫', '🎯'];
+            return icons[index] || '👤';
+        }
+        
+        // Set game mode
+        function setGameMode(mode) {
+            gameMode = mode;
+            
+            // Update UI
+            document.querySelectorAll('.mode-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            playSound('click');
+        }
+        
+        // Start the game
+        function startGame() {
+            // Validate inputs
+            const playerNames = [
+                document.getElementById('player1').value.trim(),
+                document.getElementById('player2').value.trim(),
+                document.getElementById('player3').value.trim(),
+                document.getElementById('player4').value.trim()
+            ];
+            
+            // Filter out empty names
+            const validNames = playerNames.filter(name => name !== '');
+            
+            if (validNames.length < 2) {
+                alert('Please enter at least 2 player names! 👥');
+                return;
+            }
+            
+            // Initialize players
+            players = validNames.map((name, index) => ({
+                name: name,
+                score: 0,
+                correctAnswers: 0,
+                streak: 0,
+                maxStreak: 0,
+                averageTime: 0,
+                totalTime: 0,
+                icon: getPlayerIcon(index)
+            }));
+            
+            // Update achievement for squad size
+            if (validNames.length >= 4) {
+                unlockAchievement('squad_goals');
+            }
+            
+            // Get difficulty
+            const difficulty = document.getElementById('difficulty').value;
+            switch(difficulty) {
+                case 'easy': totalQuestions = 5; break;
+                case 'medium': totalQuestions = 10; break;
+                case 'hard': totalQuestions = 15; break;
+                case 'expert': totalQuestions = 20; break;
+            }
+            
+            // Update achievement for hard mode
+            if (difficulty === 'hard' || difficulty === 'expert') {
+                unlockAchievement('hard_mode');
+            }
+            
+            // Reset game state
+            currentPlayerIndex = 0;
+            currentQuestionIndex = 0;
+            selectedOption = -1;
+            correctAnswersCount = 0;
+            totalGameScore = 0;
+            gameActive = true;
+            
+            // Update UI
+            document.getElementById('setup-screen').style.display = 'none';
+            document.getElementById('game-screen').style.display = 'block';
+            document.getElementById('end-screen').style.display = 'none';
+            document.getElementById('achievements-screen').style.display = 'none';
+            
+            // Update player names in score board
+            players.forEach((player, index) => {
+                document.getElementById(`player${index + 1}-score`).textContent = '0';
+                document.getElementById(`player${index + 1}-name-label`).textContent = player.name;
+            });
+            
+            // Load questions from server
+            fetch('/friends_quiz')
+                .then(response => response.json())
+                .then(data => {
+                    // Take only the number of questions needed
+                    quizQuestions = data.quiz.slice(0, totalQuestions);
+                    showQuestion();
+                })
+                .catch(error => {
+                    console.error('Error loading quiz:', error);
+                    // Use fallback questions
+                    quizQuestions = getFallbackQuestions().slice(0, totalQuestions);
+                    showQuestion();
+                });
+            
+            playSound('start');
+        }
+        
+        // Get fallback questions
+        function getFallbackQuestions() {
+            return [
+                {
+                    question: "What's the best way to settle an argument between friends?",
+                    options: ["Talk it out calmly", "Give each other space", "Forget and move on", "Get advice from others"],
+                    correct: 0,
+                    points: 10,
+                    category: "Conflict Resolution",
+                    difficulty: "medium"
+                },
+                {
+                    question: "What's the most important quality in a friendship?",
+                    options: ["Trust", "Having fun together", "Being supportive", "Honesty"],
+                    correct: 0,
+                    points: 10,
+                    category: "Friendship Basics",
+                    difficulty: "easy"
+                },
+                {
+                    question: "How often should friends check in with each other?",
+                    options: ["Daily", "Weekly", "Monthly", "Whenever they need each other"],
+                    correct: 3,
+                    points: 15,
+                    category: "Communication",
+                    difficulty: "hard"
+                },
+                {
+                    question: "What's the best group activity for friends?",
+                    options: ["Game night", "Movie marathon", "Road trip", "All of the above"],
+                    correct: 3,
+                    points: 10,
+                    category: "Fun & Memories",
+                    difficulty: "easy"
+                },
+                {
+                    question: "What should you do when a friend is going through a tough time?",
+                    options: ["Just listen", "Offer solutions", "Distract them with fun", "Give them space"],
+                    correct: 0,
+                    points: 15,
+                    category: "Support",
+                    difficulty: "medium"
+                }
+            ];
+        }
+        
+        // Show current question
+        function showQuestion() {
+            if (currentQuestionIndex >= quizQuestions.length) {
+                endGame();
+                return;
+            }
+            
+            const question = quizQuestions[currentQuestionIndex];
+            questionStartTime = Date.now();
+            
+            // Update UI
+            document.getElementById('question-number').textContent = 
+                `Question ${currentQuestionIndex + 1}/${quizQuestions.length}`;
+            document.getElementById('question-text').textContent = question.question;
+            document.getElementById('question-category').textContent = question.category || "Friendship";
+            document.getElementById('question-points').textContent = `🎯 Points: ${question.points || 10}`;
+            
+            // Set difficulty display
+            const difficultyElement = document.getElementById('question-difficulty');
+            difficultyElement.textContent = question.difficulty?.charAt(0).toUpperCase() + question.difficulty?.slice(1) || "Medium";
+            difficultyElement.className = `question-difficulty difficulty-${question.difficulty || 'medium'}`;
+            
+            // Clear options container
+            const optionsContainer = document.getElementById('options-container');
+            optionsContainer.innerHTML = '';
+            
+            // Add options
+            const letters = ['A', 'B', 'C', 'D'];
+            question.options.forEach((option, index) => {
+                const optionDiv = document.createElement('div');
+                optionDiv.className = 'option';
+                optionDiv.dataset.index = index;
+                optionDiv.onclick = () => selectOption(index);
+                
+                optionDiv.innerHTML = `
+                    <div class="option-letter">${letters[index]}</div>
+                    <div class="option-text">${option}</div>
+                `;
+                
+                optionsContainer.appendChild(optionDiv);
+            });
+            
+            // Reset selection
+            selectedOption = -1;
+            
+            // Update current player display
+            updateCurrentPlayerDisplay();
+            
+            // Update players status
+            updateGamePlayersStatus();
+            
+            // Start timer based on difficulty
+            timer = question.difficulty === 'hard' ? 20 : question.difficulty === 'expert' ? 15 : 30;
+            document.getElementById('timer').textContent = timer;
+            document.getElementById('timer').classList.remove('warning');
+            
+            // Update time bonus
+            const timeBonus = Math.floor(timer * 0.5);
+            document.getElementById('time-bonus').textContent = `+${timeBonus}`;
+            
+            if (timerInterval) clearInterval(timerInterval);
+            timerInterval = setInterval(() => {
+                timer--;
+                document.getElementById('timer').textContent = timer;
+                
+                // Change color when time is running low
+                if (timer <= 10) {
+                    document.getElementById('timer').classList.add('warning');
+                }
+                
+                if (timer <= 0) {
+                    clearInterval(timerInterval);
+                    if (gameActive) {
+                        timeUp();
+                    }
+                }
+            }, 1000);
+        }
+        
+        // Update current player display
+        function updateCurrentPlayerDisplay() {
+            const currentPlayer = players[currentPlayerIndex];
+            document.getElementById('current-player-name').textContent = currentPlayer.name;
+            
+            // Highlight current player's card
+            document.querySelectorAll('.player-card').forEach((card, index) => {
+                if (index === currentPlayerIndex) {
+                    card.classList.add('current-turn');
+                } else {
+                    card.classList.remove('current-turn');
+                }
+            });
+        }
+        
+        // Update game players status
+        function updateGamePlayersStatus() {
+            const container = document.getElementById('game-players');
+            container.innerHTML = '';
+            
+            players.forEach((player, index) => {
+                const playerCard = document.createElement('div');
+                playerCard.className = `player-card ${index === currentPlayerIndex ? 'current-turn' : ''}`;
+                playerCard.innerHTML = `
+                    <div class="player-icon">${player.icon}</div>
+                    <div class="player-name">${player.name}</div>
+                    <div class="player-score">${player.score}</div>
+                    <div class="player-stats">
+                        <div class="stat-item">
+                            <span class="stat-value">${player.correctAnswers}</span>
+                            <div>Correct</div>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-value">${player.streak}</span>
+                            <div>Streak</div>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-value">${player.maxStreak}</span>
+                            <div>Max Streak</div>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(playerCard);
+            });
+        }
+        
+        // Time's up handler
+        function timeUp() {
+            if (!gameActive) return;
+            
+            playSound('timeup');
+            
+            // Show time up message
+            const question = document.getElementById('question-text');
+            const originalText = question.textContent;
+            question.innerHTML = `
+                <span style="color: #ff5722; font-size: 1.5rem;">⏰ Time's up! No points for this question.</span><br><br>
+                ${originalText}
+            `;
+            
+            // Disable options
+            document.querySelectorAll('.option').forEach(opt => {
+                opt.style.pointerEvents = 'none';
+            });
+            
+            // Show correct answer
+            const correctIndex = quizQuestions[currentQuestionIndex].correct;
+            document.querySelector(`.option[data-index="${correctIndex}"]`).classList.add('correct');
+            
+            // Move to next player/turn
+            setTimeout(() => {
+                nextTurn();
+            }, 3000);
+        }
+        
+        // Select an option
+        function selectOption(index) {
+            if (!gameActive) return;
+            
+            // Remove selection from all options
+            document.querySelectorAll('.option').forEach(opt => {
+                opt.classList.remove('selected');
+            });
+            
+            // Add selection to clicked option
+            document.querySelector(`.option[data-index="${index}"]`).classList.add('selected');
+            selectedOption = index;
+            
+            playSound('click');
+        }
+        
+        // Submit answer
+        function submitAnswer() {
+            if (!gameActive || selectedOption === -1) {
+                playSound('error');
+                alert('Please select an answer first!');
+                return;
+            }
+            
+            clearInterval(timerInterval);
+            gameActive = false;
+            
+            const question = quizQuestions[currentQuestionIndex];
+            const currentPlayer = players[currentPlayerIndex];
+            const isCorrect = selectedOption === question.correct;
+            const timeTaken = (Date.now() - questionStartTime) / 1000;
+            
+            // Calculate points
+            let points = question.points || 10;
+            let timeBonus = 0;
+            
+            // Add time bonus for quick answers
+            if (timeTaken < 10) {
+                timeBonus = Math.floor((10 - timeTaken) * 2);
+                points += timeBonus;
+            }
+            
+            // Disable options
+            document.querySelectorAll('.option').forEach(opt => {
+                opt.style.pointerEvents = 'none';
+            });
+            
+            // Highlight correct/incorrect answers
+            document.querySelectorAll('.option').forEach((opt, index) => {
+                if (index === question.correct) {
+                    opt.classList.add('correct');
+                } else if (index === selectedOption && !isCorrect) {
+                    opt.classList.add('incorrect');
+                }
+            });
+            
+            // Update player stats
+            if (isCorrect) {
+                currentPlayer.score += points;
+                currentPlayer.correctAnswers++;
+                currentPlayer.streak++;
+                if (currentPlayer.streak > currentPlayer.maxStreak) {
+                    currentPlayer.maxStreak = currentPlayer.streak;
+                }
+                currentPlayer.totalTime += timeTaken;
+                currentPlayer.averageTime = currentPlayer.totalTime / currentPlayer.correctAnswers;
+                
+                correctAnswersCount++;
+                totalGameScore += points;
+                
+                // Play success sound
+                playSound('success');
+                
+                // Show success message with points
+                const pointsMsg = timeBonus > 0 ? ` (+${timeBonus} time bonus!)` : '';
+                document.getElementById('question-text').innerHTML += 
+                    `<br><br><span style="color: #4caf50; font-size: 1.5rem;">✅ Correct! +${points} points${pointsMsg}</span>`;
+                
+                // Check for achievements
+                if (currentQuestionIndex === 0 && isCorrect) {
+                    unlockAchievement('quick_thinker');
+                }
+                
+                if (timeTaken < 5) {
+                    // Track for speed demon achievement
+                    currentPlayer.fastAnswers = (currentPlayer.fastAnswers || 0) + 1;
+                    if (currentPlayer.fastAnswers >= 5) {
+                        unlockAchievement('speed_demon');
+                    }
+                }
+                
+                if (currentPlayer.streak >= 5) {
+                    unlockAchievement('streak_master');
+                }
+            } else {
+                currentPlayer.streak = 0;
+                
+                // Play error sound
+                playSound('error');
+                
+                document.getElementById('question-text').innerHTML += 
+                    `<br><br><span style="color: #f44336; font-size: 1.5rem;">❌ Incorrect! The correct answer was: ${question.options[question.correct]}</span>`;
+            }
+            
+            // Update score display
+            updateScoreDisplay();
+            
+            // Move to next turn after delay
+            setTimeout(() => {
+                nextTurn();
+            }, 3000);
+        }
+        
+        // Skip question
+        function skipQuestion() {
+            if (!gameActive) return;
+            
+            playSound('skip');
+            
+            clearInterval(timerInterval);
+            gameActive = false;
+            
+            // Show skip message
+            document.getElementById('question-text').innerHTML += 
+                `<br><br><span style="color: #9c27b0; font-size: 1.5rem;">⏭️ Question skipped! No points awarded.</span>`;
+            
+            // Disable options
+            document.querySelectorAll('.option').forEach(opt => {
+                opt.style.pointerEvents = 'none';
+            });
+            
+            // Show correct answer
+            const correctIndex = quizQuestions[currentQuestionIndex].correct;
+            document.querySelector(`.option[data-index="${correctIndex}"]`).classList.add('correct');
+            
+            // Move to next turn after delay
+            setTimeout(() => {
+                nextTurn();
+            }, 2000);
+        }
+        
+        // Move to next turn
+        function nextTurn() {
+            // Move to next player
+            currentPlayerIndex = (currentPlayerIndex + 1) % players.length;
+            
+            // If we've completed a full round, move to next question
+            if (currentPlayerIndex === 0) {
+                currentQuestionIndex++;
+            }
+            
+            // Check if game is over
+            if (currentQuestionIndex >= quizQuestions.length) {
+                endGame();
+            } else {
+                // Reset for next question/turn
+                selectedOption = -1;
+                gameActive = true;
+                showQuestion();
+            }
+        }
+        
+        // Update score display
+        function updateScoreDisplay() {
+            players.forEach((player, index) => {
+                document.getElementById(`player${index + 1}-score`).textContent = player.score;
+            });
+        }
+        
+        // End the game
+        function endGame() {
+            gameActive = false;
+            clearInterval(timerInterval);
+            
+            // Unlock first game achievement
+            unlockAchievement('first_game');
+            
+            // Check for perfect score
+            const totalPossible = quizQuestions.length * 10; // Approximate
+            const perfectScore = players.some(p => p.correctAnswers === quizQuestions.length);
+            if (perfectScore) {
+                unlockAchievement('perfect_score');
+            }
+            
+            // Check for friendship expert
+            const highScore = Math.max(...players.map(p => p.score));
+            if (highScore >= totalPossible * 0.9) {
+                unlockAchievement('friendship_expert');
+            }
+            
+            // Update UI
+            document.getElementById('game-screen').style.display = 'none';
+            document.getElementById('end-screen').style.display = 'block';
+            
+            // Sort players by score
+            const sortedPlayers = [...players].sort((a, b) => b.score - a.score);
+            const winner = sortedPlayers[0];
+            
+            // Update winner message
+            const winnerCrown = document.getElementById('winner-crown');
+            winnerCrown.textContent = winner.icon + '👑';
+            
+            document.getElementById('winner-message').innerHTML = `
+                🏆 Winner: <strong style="color: var(--friends-blue);">${winner.name}</strong> 
+                with ${winner.score} points! 🎉
+            `;
+            
+            // Display final scores
+            const finalScoresDiv = document.getElementById('final-scores');
+            finalScoresDiv.innerHTML = '';
+            
+            const medals = ['🥇', '🥈', '🥉', '🎖️'];
+            sortedPlayers.forEach((player, index) => {
+                const playerCard = document.createElement('div');
+                playerCard.className = `final-player-card ${index === 0 ? 'winner' : ''}`;
+                playerCard.innerHTML = `
+                    ${index === 0 ? '<div class="winner-badge">🏆</div>' : ''}
+                    <div class="player-rank">${medals[index] || '🎯'}</div>
+                    <div class="player-icon">${player.icon}</div>
+                    <div class="player-name" style="font-size: 1.8rem; margin: 10px 0;">${player.name}</div>
+                    <div style="font-size: 3rem; color: var(--friends-blue); font-weight: bold;">${player.score}</div>
+                    <div style="color: #666; margin-bottom: 20px;">points</div>
+                    <div class="player-stats-summary">
+                        <div class="stat-item">
+                            <span class="stat-value">${player.correctAnswers}</span>
+                            <div>Correct</div>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-value">${Math.round(player.averageTime || 0)}s</span>
+                            <div>Avg Time</div>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-value">${player.maxStreak}</span>
+                            <div>Best Streak</div>
+                        </div>
+                    </div>
+                `;
+                finalScoresDiv.appendChild(playerCard);
+            });
+            
+            // Calculate friendship rating
+            const totalCorrect = players.reduce((sum, p) => sum + p.correctAnswers, 0);
+            const totalQuestionsAnswered = quizQuestions.length * players.length;
+            const friendshipPercentage = Math.round((totalCorrect / totalQuestionsAnswered) * 100);
+            
+            document.getElementById('friendship-rating').textContent = 
+                `🤝 ${friendshipPercentage}%`;
+            
+            let friendshipMessage = "";
+            if (friendshipPercentage >= 90) {
+                friendshipMessage = "You guys are an amazing squad! Perfect friendship vibes! 🤩";
+            } else if (friendshipPercentage >= 75) {
+                friendshipMessage = "Great squad energy! You understand each other well! 👍";
+            } else if (friendshipPercentage >= 50) {
+                friendshipMessage = "Good friendship foundation! Keep learning about each other! 💪";
+            } else {
+                friendshipMessage = "Keep hanging out and learning about each other! Every friendship grows! 🌱";
+            }
+            
+            document.getElementById('friendship-message').textContent = friendshipMessage;
+            
+            // Show achievements earned
+            const earnedAchievements = achievements.filter(a => a.unlocked);
+            const achievementsList = document.getElementById('achievements-list');
+            const achievementsEarned = document.getElementById('achievements-earned');
+            
+            if (earnedAchievements.length > 0) {
+                achievementsEarned.style.display = 'block';
+                achievementsList.innerHTML = '';
+                
+                earnedAchievements.forEach(achievement => {
+                    const achievementDiv = document.createElement('div');
+                    achievementDiv.className = 'achievement unlocked';
+                    achievementDiv.innerHTML = `
+                        ${achievement.icon}
+                        <div class="achievement-tooltip">
+                            <strong>${achievement.name}</strong><br>
+                            ${achievement.description}
+                        </div>
+                    `;
+                    achievementsList.appendChild(achievementDiv);
+                });
+            }
+            
+            // Save high score to server
+            fetch('/submit_friends_score', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({ 
+                    score: winner.score,
+                    correct: winner.correctAnswers,
+                    total: quizQuestions.length
+                })
+            })
+            .then(response => response.json())
+            .then(data => {
+                console.log('Score saved:', data);
+            })
+            .catch(error => console.error('Error saving score:', error));
+        }
+        
+        // Share results
+        function shareResults() {
+            const sortedPlayers = [...players].sort((a, b) => b.score - a.score);
+            const winner = sortedPlayers[0];
+            const friendshipPercentage = Math.round((correctAnswersCount / (quizQuestions.length * players.length)) * 100);
+            
+            const text = `Our squad just played the Ultimate Friends Quiz! 🎮 ${winner.name} won with ${winner.score} points! 
+Our friendship rating: ${friendshipPercentage}% 🤝 
+Try it with your friends at Funny Games Arena! 👫`;
+            
+            if (navigator.share) {
+                navigator.share({
+                    title: 'Friends Quiz Results',
+                    text: text,
+                    url: window.location.href
+                });
+            } else {
+                navigator.clipboard.writeText(text)
+                    .then(() => {
+                        alert('Results copied to clipboard! 📋 Share it with your squad!');
+                    })
+                    .catch(() => {
+                        alert(`Share this text: ${text}`);
+                    });
+            }
+            
+            unlockAchievement('social_butterfly');
+        }
+        
+        // View achievements
+        function viewAchievements() {
+            document.getElementById('end-screen').style.display = 'none';
+            document.getElementById('achievements-screen').style.display = 'block';
+            
+            const container = document.getElementById('all-achievements');
+            container.innerHTML = '';
+            
+            achievements.forEach(achievement => {
+                const achievementDiv = document.createElement('div');
+                achievementDiv.className = `achievement ${achievement.unlocked ? 'unlocked' : 'locked'}`;
+                achievementDiv.innerHTML = `
+                    ${achievement.icon}
+                    <div class="achievement-tooltip">
+                        <strong>${achievement.name}</strong><br>
+                        ${achievement.description}<br>
+                        <em>${achievement.unlocked ? '✅ Unlocked' : '🔒 Locked'}</em>
+                    </div>
+                `;
+                container.appendChild(achievementDiv);
+            });
+        }
+        
+        // Back to end screen
+        function backToEndScreen() {
+            document.getElementById('achievements-screen').style.display = 'none';
+            document.getElementById('end-screen').style.display = 'block';
+        }
+        
+        // Play sound effect
+        function playSound(type) {
+            try {
+                const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                const oscillator = audioContext.createOscillator();
+                const gainNode = audioContext.createGain();
+                
+                oscillator.connect(gainNode);
+                gainNode.connect(audioContext.destination);
+                
+                let frequency = 800;
+                let duration = 0.3;
+                
+                switch(type) {
+                    case 'success':
+                        frequency = 1000;
+                        duration = 0.5;
+                        break;
+                    case 'error':
+                        frequency = 300;
+                        duration = 0.3;
+                        break;
+                    case 'click':
+                        frequency = 600;
+                        duration = 0.1;
+                        break;
+                    case 'start':
+                        frequency = 800;
+                        duration = 0.4;
+                        break;
+                    case 'skip':
+                        frequency = 400;
+                        duration = 0.2;
+                        break;
+                    case 'timeup':
+                        frequency = 200;
+                        duration = 0.5;
+                        break;
+                }
+                
+                oscillator.frequency.value = frequency;
+                oscillator.type = 'sine';
+                gainNode.gain.setValueAtTime(0.2, audioContext.currentTime);
+                gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + duration);
+                oscillator.start();
+                oscillator.stop(audioContext.currentTime + duration);
+            } catch (e) {
+                console.log("Audio not supported:", e);
+            }
+        }
+        
+        // Add CSS animation for popIn
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes popIn {
+                0% { transform: translate(-50%, -50%) scale(0); opacity: 0; }
+                70% { transform: translate(-50%, -50%) scale(1.1); opacity: 1; }
+                100% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>

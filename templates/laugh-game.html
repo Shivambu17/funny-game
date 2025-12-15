@@ -1,0 +1,1422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laugh or Lose: Ultimate Challenge</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Nunito', sans-serif;
+        }
+        
+        :root {
+            --primary-yellow: #ffeb3b;
+            --primary-orange: #ff9800;
+            --success: #4CAF50;
+            --danger: #f44336;
+            --info: #2196F3;
+            --purple: #9C27B0;
+            --dark: #333;
+        }
+        
+        body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #ffeb3b, #ff9800, #ff5722);
+            padding: 20px;
+            overflow-x: hidden;
+            position: relative;
+        }
+        
+        .background-effects {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+            overflow: hidden;
+        }
+        
+        .confetti {
+            position: absolute;
+            width: 15px;
+            height: 15px;
+            opacity: 0;
+            animation: confettiFall 5s linear infinite;
+        }
+        
+        @keyframes confettiFall {
+            0% { transform: translateY(-100px) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+        }
+        
+        .game-container {
+            background-color: rgba(255, 255, 255, 0.95);
+            border-radius: 25px;
+            padding: 40px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+            text-align: center;
+            max-width: 1000px;
+            width: 100%;
+            border: 12px solid var(--primary-orange);
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 30px;
+            backdrop-filter: blur(5px);
+        }
+        
+        .game-container::before {
+            content: "";
+            position: absolute;
+            top: -12px;
+            left: -12px;
+            right: -12px;
+            bottom: -12px;
+            background: repeating-linear-gradient(45deg, transparent, transparent 20px, var(--primary-orange) 20px, var(--primary-orange) 40px);
+            z-index: -1;
+            border-radius: 30px;
+            opacity: 0.3;
+        }
+        
+        .game-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 5px dashed var(--primary-orange);
+        }
+        
+        h1 {
+            font-family: 'Fredoka One', cursive;
+            font-size: 3.5rem;
+            margin-bottom: 10px;
+            color: var(--danger);
+            text-shadow: 3px 3px 0 var(--primary-yellow);
+            animation: bounce 2s infinite alternate;
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .game-title {
+            text-align: left;
+        }
+        
+        .game-stats {
+            display: flex;
+            gap: 20px;
+        }
+        
+        .stat-box {
+            background: linear-gradient(145deg, #fff, #f0f0f0);
+            padding: 15px;
+            border-radius: 15px;
+            min-width: 120px;
+            box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+        }
+        
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: var(--dark);
+        }
+        
+        .stat-label {
+            font-size: 1rem;
+            color: #777;
+            font-weight: bold;
+        }
+        
+        .challenge-selector {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+        
+        .challenge-btn {
+            background: linear-gradient(145deg, var(--info), #0d47a1);
+            color: white;
+            border: none;
+            padding: 15px 25px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            min-width: 160px;
+            box-shadow: 0 8px 0 #0d47a1, 0 10px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        .challenge-btn:hover {
+            transform: translateY(5px);
+            box-shadow: 0 3px 0 #0d47a1, 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        .challenge-btn.active {
+            transform: translateY(5px);
+            box-shadow: 0 3px 0 #0d47a1, 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        .challenge-btn.banana {
+            background: linear-gradient(145deg, #ffeb3b, #ff9800);
+            box-shadow: 0 8px 0 #ff5722, 0 10px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        .challenge-btn.laugh {
+            background: linear-gradient(145deg, #9C27B0, #7B1FA2);
+            box-shadow: 0 8px 0 #4A148C, 0 10px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        .challenge-btn.animal {
+            background: linear-gradient(145deg, #4CAF50, #388E3C);
+            box-shadow: 0 8px 0 #1B5E20, 0 10px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        .challenge-btn.food {
+            background: linear-gradient(145deg, #FF5722, #D84315);
+            box-shadow: 0 8px 0 #BF360C, 0 10px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        .challenge-btn.emoji {
+            background: linear-gradient(145deg, #E91E63, #C2185B);
+            box-shadow: 0 8px 0 #880E4F, 0 10px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        .challenge-icon {
+            font-size: 2.5rem;
+        }
+        
+        .challenge-details {
+            background-color: #fff9c4;
+            border-radius: 20px;
+            padding: 25px;
+            margin: 30px 0;
+            border: 5px dashed var(--primary-orange);
+            text-align: left;
+        }
+        
+        .challenge-details h3 {
+            color: var(--dark);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.8rem;
+        }
+        
+        .challenge-info {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        
+        .challenge-rule {
+            flex: 1;
+            min-width: 200px;
+            background: white;
+            padding: 15px;
+            border-radius: 15px;
+            box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+        }
+        
+        .challenge-rule h4 {
+            color: var(--primary-orange);
+            margin-bottom: 10px;
+            font-size: 1.3rem;
+        }
+        
+        .challenge-goal {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 25px;
+            margin: 40px 0;
+        }
+        
+        .goal-item {
+            width: 80px;
+            height: 80px;
+            background-color: #fff;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            position: relative;
+            transition: all 0.5s ease;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+            border: 5px solid #ddd;
+        }
+        
+        .goal-item.active {
+            background-color: var(--primary-yellow);
+            transform: scale(1.2) rotate(5deg);
+            box-shadow: 0 0 30px var(--primary-orange);
+            border-color: var(--primary-orange);
+            animation: pulse 1s infinite alternate;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1.2) rotate(5deg); }
+            100% { transform: scale(1.3) rotate(-5deg); }
+        }
+        
+        .game-controls {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin: 30px 0;
+        }
+        
+        @media (max-width: 768px) {
+            .game-controls {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .counter-box {
+            background: linear-gradient(145deg, #fff, #f5f5f5);
+            border-radius: 20px;
+            padding: 25px;
+            border: 5px solid var(--info);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .counter-box h3 {
+            color: var(--info);
+            margin-bottom: 15px;
+        }
+        
+        .counter-value {
+            font-size: 4.5rem;
+            font-weight: 900;
+            color: var(--dark);
+            line-height: 1;
+        }
+        
+        .timer-box {
+            background: linear-gradient(145deg, #fff, #f5f5f5);
+            border-radius: 20px;
+            padding: 25px;
+            border: 5px solid var(--danger);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .timer-box h3 {
+            color: var(--danger);
+            margin-bottom: 15px;
+        }
+        
+        .timer-value {
+            font-size: 4.5rem;
+            font-weight: 900;
+            color: var(--dark);
+            line-height: 1;
+        }
+        
+        .timer-box.warning {
+            animation: warningFlash 1s infinite;
+        }
+        
+        @keyframes warningFlash {
+            0%, 100% { border-color: var(--danger); }
+            50% { border-color: #ff9800; }
+        }
+        
+        .done-button {
+            background: linear-gradient(145deg, var(--success), #2E7D32);
+            color: white;
+            border: none;
+            padding: 25px 60px;
+            font-size: 2rem;
+            font-weight: bold;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 15px 0 #1B5E20, 0 20px 30px rgba(0, 0, 0, 0.4);
+            position: relative;
+            overflow: hidden;
+            margin: 30px 0;
+            letter-spacing: 2px;
+            width: 100%;
+        }
+        
+        .done-button:hover:not(:disabled) {
+            transform: translateY(10px);
+            box-shadow: 0 5px 0 #1B5E20, 0 10px 20px rgba(0, 0, 0, 0.4);
+        }
+        
+        .done-button:active:not(:disabled) {
+            transform: translateY(15px);
+            box-shadow: 0 0 0 #1B5E20, 0 5px 15px rgba(0, 0, 0, 0.4);
+        }
+        
+        .done-button:disabled {
+            background: linear-gradient(145deg, #bdbdbd, #9e9e9e);
+            box-shadow: 0 5px 0 #757575, 0 10px 20px rgba(0, 0, 0, 0.2);
+            cursor: not-allowed;
+            transform: translateY(10px);
+        }
+        
+        .voice-status {
+            background: linear-gradient(145deg, #E3F2FD, #BBDEFB);
+            border-radius: 20px;
+            padding: 25px;
+            margin: 20px 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            border: 3px solid var(--info);
+        }
+        
+        .mic-icon {
+            font-size: 3.5rem;
+            color: var(--info);
+        }
+        
+        .voice-text {
+            font-size: 1.8rem;
+            color: #1565c0;
+            font-weight: bold;
+        }
+        
+        .voice-detected {
+            color: var(--success);
+            animation: pulse 0.5s infinite alternate;
+        }
+        
+        .result-message {
+            background-color: #ffcdd2;
+            border-radius: 20px;
+            padding: 30px;
+            margin: 30px 0;
+            display: none;
+            animation: popIn 0.5s ease-out;
+            border: 5px solid var(--danger);
+        }
+        
+        @keyframes popIn {
+            0% { transform: scale(0.5); opacity: 0; }
+            80% { transform: scale(1.1); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        
+        .win-message {
+            background: linear-gradient(145deg, #C8E6C9, #A5D6A7);
+            border-color: var(--success);
+        }
+        
+        .lose-message {
+            background: linear-gradient(145deg, #FFCDD2, #EF9A9A);
+            border-color: var(--danger);
+        }
+        
+        .result-title {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            color: var(--danger);
+            font-family: 'Fredoka One', cursive;
+        }
+        
+        .win-title {
+            color: var(--success);
+        }
+        
+        .result-details {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+        }
+        
+        .result-emoji {
+            font-size: 4rem;
+            margin-top: 15px;
+        }
+        
+        .controls {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .control-btn {
+            background: linear-gradient(145deg, var(--info), #0d47a1);
+            color: white;
+            border: none;
+            padding: 20px 40px;
+            font-size: 1.5rem;
+            font-weight: bold;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            box-shadow: 0 8px 0 #0d47a1, 0 10px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        .control-btn:hover {
+            transform: translateY(5px);
+            box-shadow: 0 3px 0 #0d47a1, 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        .control-btn.reset {
+            background: linear-gradient(145deg, var(--purple), #7B1FA2);
+            box-shadow: 0 8px 0 #4A148C, 0 10px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        .control-btn.leaderboard {
+            background: linear-gradient(145deg, #FF9800, #F57C00);
+            box-shadow: 0 8px 0 #E65100, 0 10px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        .level-indicator {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        
+        .level-dot {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background-color: #ddd;
+        }
+        
+        .level-dot.active {
+            background-color: var(--success);
+            transform: scale(1.3);
+        }
+        
+        .level-dot.completed {
+            background-color: var(--info);
+        }
+        
+        .leaderboard-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+        
+        .leaderboard-content {
+            background: white;
+            padding: 40px;
+            border-radius: 25px;
+            max-width: 600px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+            position: relative;
+        }
+        
+        .close-leaderboard {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 2rem;
+            cursor: pointer;
+            color: var(--dark);
+        }
+        
+        .leaderboard-content h2 {
+            color: var(--primary-orange);
+            margin-bottom: 30px;
+            text-align: center;
+            font-family: 'Fredoka One', cursive;
+        }
+        
+        .leaderboard-entry {
+            display: flex;
+            justify-content: space-between;
+            padding: 15px;
+            border-bottom: 2px solid #eee;
+            font-size: 1.3rem;
+        }
+        
+        .leaderboard-entry:nth-child(odd) {
+            background-color: #f9f9f9;
+        }
+        
+        .difficulty-selector {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin: 20px 0;
+        }
+        
+        .difficulty-btn {
+            padding: 10px 25px;
+            border-radius: 50px;
+            border: 3px solid #ddd;
+            background: white;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .difficulty-btn.active {
+            transform: scale(1.1);
+        }
+        
+        .difficulty-btn.easy {
+            border-color: var(--success);
+            color: var(--success);
+        }
+        
+        .difficulty-btn.medium {
+            border-color: var(--primary-orange);
+            color: var(--primary-orange);
+        }
+        
+        .difficulty-btn.hard {
+            border-color: var(--danger);
+            color: var(--danger);
+        }
+        
+        @media (max-width: 768px) {
+            .game-container {
+                padding: 25px;
+            }
+            
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            .game-header {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            .game-stats {
+                width: 100%;
+                justify-content: space-around;
+            }
+            
+            .stat-box {
+                min-width: 100px;
+                padding: 10px;
+            }
+            
+            .counter-value, .timer-value {
+                font-size: 3.5rem;
+            }
+            
+            .challenge-btn {
+                min-width: 140px;
+                padding: 12px 20px;
+            }
+        }
+        
+        .celebrate-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 999;
+            display: none;
+        }
+        
+        .firework {
+            position: absolute;
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            animation: fireworkExplosion 1s ease-out forwards;
+        }
+        
+        @keyframes fireworkExplosion {
+            0% { transform: translate(var(--x), 100vh); opacity: 1; }
+            100% { transform: translate(var(--x), var(--y)); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Background effects -->
+    <div class="background-effects" id="background-effects"></div>
+    
+    <!-- Celebration animation -->
+    <div class="celebrate-animation" id="celebrate-animation"></div>
+    
+    <!-- Leaderboard Modal -->
+    <div class="leaderboard-modal" id="leaderboard-modal">
+        <div class="leaderboard-content">
+            <span class="close-leaderboard" id="close-leaderboard">&times;</span>
+            <h2><i class="fas fa-trophy"></i> LEADERBOARD</h2>
+            <div id="leaderboard-entries">
+                <!-- Leaderboard entries will be added here -->
+            </div>
+        </div>
+    </div>
+    
+    <div class="game-container">
+        <div class="game-header">
+            <div class="game-title">
+                <h1><i class="fas fa-laugh-squint"></i> LAUGH OR LOSE</h1>
+                <p style="color: #666; font-size: 1.2rem;">Ultimate Voice Challenge Game</p>
+            </div>
+            
+            <div class="game-stats">
+                <div class="stat-box">
+                    <div class="stat-value" id="total-wins">0</div>
+                    <div class="stat-label">WINS</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-value" id="total-score">0</div>
+                    <div class="stat-label">SCORE</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-value" id="current-streak">0</div>
+                    <div class="stat-label">STREAK</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="difficulty-selector">
+            <button class="difficulty-btn easy active" data-difficulty="easy">Easy</button>
+            <button class="difficulty-btn medium" data-difficulty="medium">Medium</button>
+            <button class="difficulty-btn hard" data-difficulty="hard">Hard</button>
+        </div>
+        
+        <div class="challenge-selector">
+            <button class="challenge-btn banana active" data-challenge="banana">
+                <div class="challenge-icon">🍌</div>
+                <div>Banana Challenge</div>
+            </button>
+            <button class="challenge-btn laugh" data-challenge="laugh">
+                <div class="challenge-icon">😂</div>
+                <div>Laugh Challenge</div>
+            </button>
+            <button class="challenge-btn animal" data-challenge="animal">
+                <div class="challenge-icon">🐵</div>
+                <div>Animal Challenge</div>
+            </button>
+            <button class="challenge-btn food" data-challenge="food">
+                <div class="challenge-icon">🍕</div>
+                <div>Food Challenge</div>
+            </button>
+            <button class="challenge-btn emoji" data-challenge="emoji">
+                <div class="challenge-icon">🎮</div>
+                <div>Emoji Challenge</div>
+            </button>
+        </div>
+        
+        <div class="challenge-details">
+            <h3><i class="fas fa-bullseye"></i> Current Challenge: <span id="challenge-name">Banana Challenge</span></h3>
+            <div class="challenge-info">
+                <div class="challenge-rule">
+                    <h4><i class="fas fa-volume-up"></i> Say This:</h4>
+                    <p id="challenge-word" style="font-size: 1.8rem; font-weight: bold; color: var(--primary-orange);">BANANA</p>
+                </div>
+                <div class="challenge-rule">
+                    <h4><i class="fas fa-redo"></i> Times Required:</h4>
+                    <p id="challenge-count" style="font-size: 1.8rem; font-weight: bold; color: var(--info);">5</p>
+                </div>
+                <div class="challenge-rule">
+                    <h4><i class="fas fa-clock"></i> Time Limit:</h4>
+                    <p id="challenge-time" style="font-size: 1.8rem; font-weight: bold; color: var(--danger);">10s</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="level-indicator">
+            <div class="level-dot active"></div>
+            <div class="level-dot"></div>
+            <div class="level-dot"></div>
+            <div class="level-dot"></div>
+            <div class="level-dot"></div>
+        </div>
+        
+        <div class="voice-status">
+            <div class="mic-icon"><i class="fas fa-microphone"></i></div>
+            <div class="voice-text" id="voice-status">Click "Start Listening" to begin!</div>
+        </div>
+        
+        <div class="challenge-goal" id="challenge-goal">
+            <!-- Challenge items will be added by JavaScript -->
+        </div>
+        
+        <div class="game-controls">
+            <div class="counter-box">
+                <h3><i class="fas fa-tasks"></i> Progress</h3>
+                <div class="counter-value" id="challenge-count-display">0 / 5</div>
+            </div>
+            
+            <div class="timer-box" id="timer-box">
+                <h3><i class="fas fa-clock"></i> Time Remaining</h3>
+                <div class="timer-value" id="timer">10</div>
+            </div>
+        </div>
+        
+        <button class="done-button" id="done-button" disabled onclick="finishChallenge()">
+            <i class="fas fa-flag-checkered"></i> FINISH CHALLENGE
+        </button>
+        
+        <div class="result-message" id="result-message">
+            <h3 class="result-title" id="result-title">Challenge Result</h3>
+            <div class="result-details" id="result-text">Result details will appear here</div>
+            <div class="result-emoji" id="result-emoji"></div>
+        </div>
+        
+        <div class="controls">
+            <button class="control-btn" id="start-listening" onclick="toggleListening()">
+                <i class="fas fa-microphone"></i> Start Listening
+            </button>
+            <button class="control-btn reset" onclick="resetChallenge()">
+                <i class="fas fa-redo"></i> Try Again
+            </button>
+            <button class="control-btn leaderboard" onclick="showLeaderboard()">
+                <i class="fas fa-trophy"></i> Leaderboard
+            </button>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Game configuration
+            const challenges = {
+                banana: {
+                    name: "Banana Challenge",
+                    word: "BANANA",
+                    icon: "🍌",
+                    color: "#ff9800",
+                    easy: { count: 5, time: 12 },
+                    medium: { count: 7, time: 10 },
+                    hard: { count: 10, time: 8 }
+                },
+                laugh: {
+                    name: "Laugh Challenge",
+                    word: "HAHAHA",
+                    icon: "😂",
+                    color: "#9C27B0",
+                    easy: { count: 5, time: 10 },
+                    medium: { count: 7, time: 8 },
+                    hard: { count: 10, time: 6 }
+                },
+                animal: {
+                    name: "Animal Challenge",
+                    word: "MONKEY",
+                    icon: "🐵",
+                    color: "#4CAF50",
+                    easy: { count: 5, time: 12 },
+                    medium: { count: 7, time: 10 },
+                    hard: { count: 10, time: 8 }
+                },
+                food: {
+                    name: "Food Challenge",
+                    word: "PIZZA",
+                    icon: "🍕",
+                    color: "#FF5722",
+                    easy: { count: 5, time: 12 },
+                    medium: { count: 7, time: 10 },
+                    hard: { count: 10, time: 8 }
+                },
+                emoji: {
+                    name: "Emoji Challenge",
+                    word: "EMOJI",
+                    icon: "🎮",
+                    color: "#E91E63",
+                    easy: { count: 5, time: 10 },
+                    medium: { count: 7, time: 8 },
+                    hard: { count: 10, time: 6 }
+                }
+            };
+
+            // Game variables
+            let currentChallenge = 'banana';
+            let currentDifficulty = 'easy';
+            let gameActive = false;
+            let isListening = false;
+            let recognition = null;
+            let timerInterval = null;
+            let timeLeft = 10;
+            let count = 0;
+            let totalWins = parseInt(localStorage.getItem('laughOrLoseWins')) || 0;
+            let totalScore = parseInt(localStorage.getItem('laughOrLoseScore')) || 0;
+            let currentStreak = parseInt(localStorage.getItem('laughOrLoseStreak')) || 0;
+            let leaderboard = JSON.parse(localStorage.getItem('laughOrLoseLeaderboard')) || [];
+            
+            // DOM elements
+            const challengeNameEl = document.getElementById('challenge-name');
+            const challengeWordEl = document.getElementById('challenge-word');
+            const challengeCountEl = document.getElementById('challenge-count');
+            const challengeTimeEl = document.getElementById('challenge-time');
+            const challengeGoalEl = document.getElementById('challenge-goal');
+            const challengeCountDisplayEl = document.getElementById('challenge-count-display');
+            const timerEl = document.getElementById('timer');
+            const timerBoxEl = document.getElementById('timer-box');
+            const doneButtonEl = document.getElementById('done-button');
+            const resultMessageEl = document.getElementById('result-message');
+            const resultTitleEl = document.getElementById('result-title');
+            const resultTextEl = document.getElementById('result-text');
+            const resultEmojiEl = document.getElementById('result-emoji');
+            const voiceStatusEl = document.getElementById('voice-status');
+            const startListeningBtn = document.getElementById('start-listening');
+            const totalWinsEl = document.getElementById('total-wins');
+            const totalScoreEl = document.getElementById('total-score');
+            const currentStreakEl = document.getElementById('current-streak');
+            const leaderboardModal = document.getElementById('leaderboard-modal');
+            const closeLeaderboardBtn = document.getElementById('close-leaderboard');
+            const leaderboardEntriesEl = document.getElementById('leaderboard-entries');
+            const backgroundEffectsEl = document.getElementById('background-effects');
+            const celebrateAnimationEl = document.getElementById('celebrate-animation');
+            
+            // Initialize stats
+            totalWinsEl.textContent = totalWins;
+            totalScoreEl.textContent = totalScore;
+            currentStreakEl.textContent = currentStreak;
+            
+            // Create background effects
+            createBackgroundEffects();
+            
+            // Set up challenge buttons
+            document.querySelectorAll('.challenge-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const challenge = this.getAttribute('data-challenge');
+                    selectChallenge(challenge);
+                });
+            });
+            
+            // Set up difficulty buttons
+            document.querySelectorAll('.difficulty-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    document.querySelectorAll('.difficulty-btn').forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    currentDifficulty = this.getAttribute('data-difficulty');
+                    loadChallenge(currentChallenge);
+                });
+            });
+            
+            // Set up leaderboard modal
+            closeLeaderboardBtn.addEventListener('click', function() {
+                leaderboardModal.style.display = 'none';
+            });
+            
+            window.addEventListener('click', function(event) {
+                if (event.target === leaderboardModal) {
+                    leaderboardModal.style.display = 'none';
+                }
+            });
+            
+            // Initialize the first challenge
+            loadChallenge(currentChallenge);
+            createGoalItems();
+            
+            // Initialize speech recognition
+            initSpeechRecognition();
+            
+            // Functions
+            function createBackgroundEffects() {
+                // Create confetti
+                for (let i = 0; i < 50; i++) {
+                    const confetti = document.createElement('div');
+                    confetti.className = 'confetti';
+                    confetti.style.left = `${Math.random() * 100}%`;
+                    confetti.style.backgroundColor = getRandomColor();
+                    confetti.style.animationDelay = `${Math.random() * 5}s`;
+                    backgroundEffectsEl.appendChild(confetti);
+                }
+            }
+            
+            function getRandomColor() {
+                const colors = ['#ffeb3b', '#ff9800', '#4CAF50', '#2196F3', '#9C27B0'];
+                return colors[Math.floor(Math.random() * colors.length)];
+            }
+            
+            function selectChallenge(challenge) {
+                // Update active button
+                document.querySelectorAll('.challenge-btn').forEach(btn => btn.classList.remove('active'));
+                document.querySelector(`.challenge-btn[data-challenge="${challenge}"]`).classList.add('active');
+                
+                // Load the challenge
+                loadChallenge(challenge);
+            }
+            
+            function loadChallenge(challenge) {
+                currentChallenge = challenge;
+                const challengeData = challenges[challenge];
+                
+                // Update UI
+                challengeNameEl.textContent = challengeData.name;
+                challengeWordEl.textContent = challengeData.word;
+                
+                const difficultyData = challengeData[currentDifficulty];
+                challengeCountEl.textContent = difficultyData.count;
+                challengeTimeEl.textContent = `${difficultyData.time}s`;
+                
+                // Reset game state
+                resetChallenge();
+                
+                // Update goal items
+                createGoalItems();
+            }
+            
+            function createGoalItems() {
+                challengeGoalEl.innerHTML = '';
+                const challengeData = challenges[currentChallenge];
+                const difficultyData = challengeData[currentDifficulty];
+                
+                for (let i = 0; i < difficultyData.count; i++) {
+                    const item = document.createElement('div');
+                    item.className = 'goal-item';
+                    item.textContent = challengeData.icon;
+                    challengeGoalEl.appendChild(item);
+                }
+            }
+            
+            function initSpeechRecognition() {
+                if ('webkitSpeechRecognition' in window) {
+                    recognition = new webkitSpeechRecognition();
+                } else if ('SpeechRecognition' in window) {
+                    recognition = new SpeechRecognition();
+                } else {
+                    voiceStatusEl.innerHTML = '<span style="color:#f44336">Speech recognition not supported. Try Chrome or Edge.</span>';
+                    startListeningBtn.disabled = true;
+                    return;
+                }
+                
+                recognition.continuous = true;
+                recognition.interimResults = false;
+                recognition.lang = 'en-US';
+                
+                recognition.onresult = function(event) {
+                    const transcript = event.results[event.results.length - 1][0].transcript.trim().toUpperCase();
+                    const challengeWord = challenges[currentChallenge].word;
+                    
+                    // Check if user said the challenge word
+                    if (transcript.includes(challengeWord)) {
+                        voiceStatusEl.innerHTML = `<span class="voice-detected">"${challengeWord}" detected!</span>`;
+                        
+                        if (gameActive && count < getCurrentCount()) {
+                            count++;
+                            updateCountDisplay();
+                            
+                            // Visual feedback
+                            const items = document.querySelectorAll('.goal-item');
+                            if (items[count - 1]) {
+                                items[count - 1].classList.add('active');
+                                
+                                // Play sound
+                                playSound('count');
+                                
+                                // If we reached the target count, enable the DONE button
+                                if (count === getCurrentCount()) {
+                                    doneButtonEl.disabled = false;
+                                    voiceStatusEl.innerHTML = `<span style="color:#4caf50">Perfect! Now click FINISH CHALLENGE!</span>`;
+                                    playSound('success');
+                                }
+                            }
+                        }
+                        
+                        // Reset voice status after a moment
+                        setTimeout(() => {
+                            if (gameActive) {
+                                voiceStatusEl.innerHTML = `<span>Listening... Say "${challengeWord}"</span>`;
+                            }
+                        }, 1000);
+                    }
+                };
+                
+                recognition.onerror = function(event) {
+                    console.error('Speech recognition error', event.error);
+                    if (event.error === 'not-allowed') {
+                        voiceStatusEl.innerHTML = '<span style="color:#f44336">Microphone access denied. Please allow microphone.</span>';
+                    }
+                    isListening = false;
+                    updateListeningButton();
+                };
+                
+                recognition.onend = function() {
+                    if (gameActive && isListening) {
+                        // Restart recognition if it ended unexpectedly
+                        setTimeout(() => {
+                            if (gameActive && isListening) {
+                                recognition.start();
+                            }
+                        }, 500);
+                    }
+                };
+            }
+            
+            function toggleListening() {
+                if (!recognition) {
+                    initSpeechRecognition();
+                }
+                
+                if (isListening) {
+                    recognition.stop();
+                    isListening = false;
+                    gameActive = false;
+                    updateListeningButton();
+                    voiceStatusEl.innerHTML = 'Microphone off. Click "Start Listening" to continue.';
+                    return;
+                }
+                
+                // Reset the challenge if not already active
+                if (!gameActive) {
+                    resetChallenge();
+                }
+                
+                recognition.start();
+                isListening = true;
+                gameActive = true;
+                updateListeningButton();
+                voiceStatusEl.innerHTML = `<span>Listening... Say "${challenges[currentChallenge].word}"</span>`;
+                
+                // Start the timer
+                startTimer();
+            }
+            
+            function updateListeningButton() {
+                if (isListening) {
+                    startListeningBtn.innerHTML = '<i class="fas fa-microphone-slash"></i> Stop Listening';
+                } else {
+                    startListeningBtn.innerHTML = '<i class="fas fa-microphone"></i> Start Listening';
+                }
+            }
+            
+            function startTimer() {
+                const challengeData = challenges[currentChallenge];
+                const difficultyData = challengeData[currentDifficulty];
+                timeLeft = difficultyData.time;
+                timerEl.textContent = timeLeft;
+                timerBoxEl.classList.remove('warning');
+                
+                if (timerInterval) clearInterval(timerInterval);
+                
+                timerInterval = setInterval(() => {
+                    timeLeft--;
+                    timerEl.textContent = timeLeft;
+                    
+                    // Change color when time is running low
+                    if (timeLeft <= 5) {
+                        timerBoxEl.classList.add('warning');
+                    }
+                    
+                    // Time's up!
+                    if (timeLeft <= 0) {
+                        clearInterval(timerInterval);
+                        timeUp();
+                    }
+                }, 1000);
+            }
+            
+            function getCurrentCount() {
+                const challengeData = challenges[currentChallenge];
+                const difficultyData = challengeData[currentDifficulty];
+                return difficultyData.count;
+            }
+            
+            function updateCountDisplay() {
+                challengeCountDisplayEl.textContent = `${count} / ${getCurrentCount()}`;
+            }
+            
+            function timeUp() {
+                gameActive = false;
+                isListening = false;
+                
+                if (recognition) {
+                    recognition.stop();
+                }
+                
+                doneButtonEl.disabled = true;
+                startListeningBtn.disabled = true;
+                
+                // Update streak
+                currentStreak = 0;
+                currentStreakEl.textContent = currentStreak;
+                localStorage.setItem('laughOrLoseStreak', currentStreak);
+                
+                // Show lose message
+                showResult(false, `Time's up! You only said "${challenges[currentChallenge].word}" ${count} times!`);
+                
+                // Play lose sound
+                playSound('lose');
+            }
+            
+            function finishChallenge() {
+                if (!gameActive) return;
+                
+                gameActive = false;
+                isListening = false;
+                
+                if (recognition) {
+                    recognition.stop();
+                }
+                
+                clearInterval(timerInterval);
+                
+                // Check if player completed the challenge
+                if (count === getCurrentCount()) {
+                    // Calculate score
+                    const challengeData = challenges[currentChallenge];
+                    const difficultyData = challengeData[currentDifficulty];
+                    const timeBonus = Math.max(1, timeLeft) * 10;
+                    const difficultyMultiplier = { easy: 1, medium: 2, hard: 3 }[currentDifficulty];
+                    const score = (difficultyData.count * 100 + timeBonus) * difficultyMultiplier;
+                    
+                    // Update stats
+                    totalWins++;
+                    totalScore += score;
+                    currentStreak++;
+                    
+                    totalWinsEl.textContent = totalWins;
+                    totalScoreEl.textContent = totalScore;
+                    currentStreakEl.textContent = currentStreak;
+                    
+                    // Save to localStorage
+                    localStorage.setItem('laughOrLoseWins', totalWins);
+                    localStorage.setItem('laughOrLoseScore', totalScore);
+                    localStorage.setItem('laughOrLoseStreak', currentStreak);
+                    
+                    // Add to leaderboard
+                    addToLeaderboard(score, challengeData.name, currentDifficulty);
+                    
+                    // Show win message
+                    showResult(true, `Challenge completed with ${timeLeft} seconds left! Score: ${score}`);
+                    
+                    // Play win sound and celebrate
+                    playSound('win');
+                    celebrate();
+                    
+                    // Unlock next challenge (in a real game, you'd have progression)
+                    updateLevelIndicator();
+                } else {
+                    // Update streak
+                    currentStreak = 0;
+                    currentStreakEl.textContent = currentStreak;
+                    localStorage.setItem('laughOrLoseStreak', currentStreak);
+                    
+                    showResult(false, `Too early! You only said "${challenges[currentChallenge].word}" ${count} times!`);
+                    playSound('lose');
+                }
+                
+                doneButtonEl.disabled = true;
+                startListeningBtn.disabled = true;
+            }
+            
+            function showResult(isWin, message) {
+                resultMessageEl.style.display = 'block';
+                
+                if (isWin) {
+                    resultMessageEl.className = 'result-message win-message';
+                    resultTitleEl.className = 'result-title win-title';
+                    resultTitleEl.textContent = 'CHALLENGE COMPLETED!';
+                    resultEmojiEl.innerHTML = '🏆🎉✨';
+                } else {
+                    resultMessageEl.className = 'result-message lose-message';
+                    resultTitleEl.className = 'result-title';
+                    resultTitleEl.textContent = 'CHALLENGE FAILED!';
+                    resultEmojiEl.innerHTML = '😂🤣😅';
+                }
+                
+                resultTextEl.textContent = message;
+            }
+            
+            function resetChallenge() {
+                count = 0;
+                const challengeData = challenges[currentChallenge];
+                const difficultyData = challengeData[currentDifficulty];
+                timeLeft = difficultyData.time;
+                
+                clearInterval(timerInterval);
+                
+                gameActive = false;
+                isListening = false;
+                
+                if (recognition) {
+                    recognition.stop();
+                }
+                
+                // Reset UI
+                updateCountDisplay();
+                timerEl.textContent = timeLeft;
+                timerBoxEl.classList.remove('warning');
+                
+                doneButtonEl.disabled = true;
+                startListeningBtn.disabled = false;
+                
+                updateListeningButton();
+                voiceStatusEl.innerHTML = 'Click "Start Listening" to begin!';
+                
+                resultMessageEl.style.display = 'none';
+                
+                // Reset goal items
+                const items = document.querySelectorAll('.goal-item');
+                items.forEach(item => item.classList.remove('active'));
+            }
+            
+            function playSound(type) {
+                // In a real implementation, you would play actual sound files
+                // For this example, we'll use the Web Audio API to generate simple sounds
+                try {
+                    const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                    const oscillator = audioContext.createOscillator();
+                    const gainNode = audioContext.createGain();
+                    
+                    oscillator.connect(gainNode);
+                    gainNode.connect(audioContext.destination);
+                    
+                    let frequency = 440; // Default frequency
+                    
+                    switch(type) {
+                        case 'count':
+                            frequency = 523.25; // C5
+                            break;
+                        case 'success':
+                            frequency = 659.25; // E5
+                            break;
+                        case 'win':
+                            frequency = 880; // A5
+                            break;
+                        case 'lose':
+                            frequency = 220; // A3
+                            break;
+                    }
+                    
+                    oscillator.frequency.setValueAtTime(frequency, audioContext.currentTime);
+                    gainNode.gain.setValueAtTime(0.1, audioContext.currentTime);
+                    gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.5);
+                    
+                    oscillator.start(audioContext.currentTime);
+                    oscillator.stop(audioContext.currentTime + 0.5);
+                } catch (e) {
+                    console.log("Audio not supported");
+                }
+            }
+            
+            function celebrate() {
+                celebrateAnimationEl.style.display = 'block';
+                
+                // Create fireworks
+                for (let i = 0; i < 30; i++) {
+                    setTimeout(() => {
+                        createFirework();
+                    }, i * 100);
+                }
+                
+                // Hide after animation
+                setTimeout(() => {
+                    celebrateAnimationEl.style.display = 'none';
+                    celebrateAnimationEl.innerHTML = '';
+                }, 4000);
+            }
+            
+            function createFirework() {
+                const firework = document.createElement('div');
+                firework.className = 'firework';
+                firework.style.backgroundColor = getRandomColor();
+                firework.style.setProperty('--x', `${Math.random() * 100}vw`);
+                firework.style.setProperty('--y', `${Math.random() * 100}vh`);
+                celebrateAnimationEl.appendChild(firework);
+                
+                // Remove after animation
+                setTimeout(() => {
+                    firework.remove();
+                }, 1000);
+            }
+            
+            function addToLeaderboard(score, challenge, difficulty) {
+                const entry = {
+                    score: score,
+                    challenge: challenge,
+                    difficulty: difficulty,
+                    date: new Date().toLocaleDateString()
+                };
+                
+                leaderboard.push(entry);
+                leaderboard.sort((a, b) => b.score - a.score);
+                
+                // Keep only top 10 entries
+                if (leaderboard.length > 10) {
+                    leaderboard = leaderboard.slice(0, 10);
+                }
+                
+                localStorage.setItem('laughOrLoseLeaderboard', JSON.stringify(leaderboard));
+            }
+            
+            function showLeaderboard() {
+                leaderboardEntriesEl.innerHTML = '';
+                
+                if (leaderboard.length === 0) {
+                    leaderboardEntriesEl.innerHTML = '<p style="text-align:center; color:#777; font-size:1.2rem;">No scores yet. Complete a challenge to appear here!</p>';
+                } else {
+                    leaderboard.forEach((entry, index) => {
+                        const entryEl = document.createElement('div');
+                        entryEl.className = 'leaderboard-entry';
+                        entryEl.innerHTML = `
+                            <div>${index + 1}. ${entry.challenge} (${entry.difficulty})</div>
+                            <div><strong>${entry.score}</strong> pts</div>
+                        `;
+                        leaderboardEntriesEl.appendChild(entryEl);
+                    });
+                }
+                
+                leaderboardModal.style.display = 'flex';
+            }
+            
+            function updateLevelIndicator() {
+                // This is a simple implementation - in a full game, you'd track actual progression
+                const dots = document.querySelectorAll('.level-dot');
+                const completedCount = Math.min(totalWins, 5);
+                
+                dots.forEach((dot, index) => {
+                    if (index < completedCount) {
+                        dot.classList.add('completed');
+                        dot.classList.remove('active');
+                    } else if (index === completedCount) {
+                        dot.classList.add('active');
+                        dot.classList.remove('completed');
+                    } else {
+                        dot.classList.remove('active', 'completed');
+                    }
+                });
+            }
+            
+            // Initial instructions
+            setTimeout(() => {
+                alert("Welcome to LAUGH OR LOSE: Ultimate Challenge!\n\nSelect a challenge, choose a difficulty, then say the word as many times as required before time runs out!\n\nMake sure to allow microphone access when prompted!");
+            }, 500);
+        });
+    </script>
+</body>
+</html>

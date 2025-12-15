@@ -1,0 +1,1754 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🐔 Ultimate Chicken Button Challenge</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Comic Sans MS', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #ffecb3, #ffcc80, #ffab91);
+            padding: 20px;
+            color: #5d4037;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            background-color: rgba(255, 255, 255, 0.95);
+            border-radius: 25px;
+            padding: 30px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
+            text-align: center;
+            max-width: 1000px;
+            width: 100%;
+            border: 12px solid #ff9800;
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 30px;
+        }
+        
+        .container::before {
+            content: "";
+            position: absolute;
+            top: -15px;
+            left: -15px;
+            right: -15px;
+            bottom: -15px;
+            background: repeating-linear-gradient(45deg, transparent, transparent 15px, #ff9800 15px, #ff9800 30px);
+            z-index: -1;
+            border-radius: 30px;
+            animation: borderRotate 20s linear infinite;
+        }
+        
+        @keyframes borderRotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        h1 {
+            font-size: 3.5rem;
+            margin-bottom: 10px;
+            color: #e65100;
+            text-shadow: 3px 3px 0 #ffecb3, 6px 6px 0 rgba(0, 0, 0, 0.1);
+            letter-spacing: 2px;
+        }
+        
+        h2 {
+            font-size: 2.2rem;
+            color: #5d4037;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            font-size: 1.3rem;
+            margin-bottom: 30px;
+            color: #8d6e63;
+            font-weight: 600;
+        }
+        
+        /* Game Mode Selection */
+        .game-modes {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+        
+        .mode-btn {
+            padding: 15px 25px;
+            border: none;
+            border-radius: 15px;
+            background: linear-gradient(145deg, #ff9800, #ff5722);
+            color: white;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            min-width: 180px;
+            box-shadow: 0 6px 0 #e65100, 0 10px 20px rgba(0, 0, 0, 0.2);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .mode-btn:hover {
+            transform: translateY(5px);
+            box-shadow: 0 1px 0 #e65100, 0 5px 10px rgba(0, 0, 0, 0.2);
+        }
+        
+        .mode-btn.active {
+            background: linear-gradient(145deg, #4caf50, #2e7d32);
+            box-shadow: 0 6px 0 #1b5e20, 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        .mode-icon {
+            font-size: 1.8rem;
+        }
+        
+        /* Chicken Button Container */
+        .chicken-button-container {
+            margin: 40px 0;
+            position: relative;
+        }
+        
+        .chicken-button {
+            background: linear-gradient(145deg, #ff5722, #e65100);
+            color: white;
+            border: none;
+            padding: 35px 70px;
+            font-size: 2.5rem;
+            font-weight: bold;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 15px 0 #bf360c, 0 20px 40px rgba(0, 0, 0, 0.4);
+            position: relative;
+            overflow: hidden;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            z-index: 2;
+        }
+        
+        .chicken-button:hover {
+            background: linear-gradient(145deg, #ff7043, #ff5722);
+            transform: translateY(10px);
+            box-shadow: 0 5px 0 #bf360c, 0 10px 25px rgba(0, 0, 0, 0.3);
+        }
+        
+        .chicken-button:active {
+            transform: translateY(15px);
+            box-shadow: 0 0 0 #bf360c, 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        .chicken-button::after {
+            content: "🐔";
+            font-size: 3.5rem;
+            position: absolute;
+            right: 25px;
+            top: 50%;
+            transform: translateY(-50%);
+            filter: drop-shadow(2px 2px 2px rgba(0, 0, 0, 0.3));
+        }
+        
+        .chicken-button::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            transition: left 0.7s ease;
+        }
+        
+        .chicken-button:hover::before {
+            left: 100%;
+        }
+        
+        .button-glow {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle, rgba(255, 193, 7, 0.6) 0%, transparent 70%);
+            border-radius: 20px;
+            z-index: 1;
+            animation: pulseGlow 2s infinite alternate;
+        }
+        
+        @keyframes pulseGlow {
+            0% { opacity: 0.5; }
+            100% { opacity: 0.8; }
+        }
+        
+        /* Stats Container */
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+        
+        .stat-card {
+            background: linear-gradient(145deg, #ffecb3, #ffcc80);
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+            border: 3px solid #ff9800;
+            transition: all 0.3s ease;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 25px rgba(0, 0, 0, 0.15);
+        }
+        
+        .stat-value {
+            font-size: 2.8rem;
+            font-weight: bold;
+            color: #e65100;
+            margin-bottom: 5px;
+            text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.1);
+        }
+        
+        .stat-label {
+            font-size: 1.1rem;
+            color: #8d6e63;
+            font-weight: 600;
+        }
+        
+        /* Power-ups Container */
+        .powerups-container {
+            background: rgba(255, 248, 225, 0.9);
+            border-radius: 20px;
+            padding: 25px;
+            margin: 30px 0;
+            border: 4px dashed #ff9800;
+        }
+        
+        .powerups-title {
+            color: #e65100;
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .powerups-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+        }
+        
+        .powerup {
+            background: white;
+            border-radius: 15px;
+            padding: 20px 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 3px solid #ff9800;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .powerup:hover {
+            transform: scale(1.1);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+        }
+        
+        .powerup.active {
+            background: #ffecb3;
+            border-color: #4caf50;
+            box-shadow: 0 0 20px rgba(76, 175, 80, 0.5);
+        }
+        
+        .powerup-icon {
+            font-size: 2.5rem;
+        }
+        
+        .powerup-name {
+            font-weight: bold;
+            color: #5d4037;
+        }
+        
+        .powerup-cost {
+            color: #8d6e63;
+            font-size: 0.9rem;
+        }
+        
+        /* Chicken Animation Area */
+        .chicken-animation {
+            margin: 30px 0;
+            height: 120px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            border-radius: 15px;
+            background: rgba(255, 248, 225, 0.7);
+            padding: 10px;
+        }
+        
+        .chicken {
+            display: inline-block;
+            font-size: 4rem;
+            animation: chickenMove 3s infinite alternate;
+            filter: drop-shadow(3px 3px 2px rgba(0, 0, 0, 0.3));
+            position: relative;
+            z-index: 2;
+        }
+        
+        @keyframes chickenMove {
+            0% { transform: translateY(0) rotate(0deg); }
+            25% { transform: translateY(-15px) rotate(5deg); }
+            50% { transform: translateY(-5px) rotate(-5deg); }
+            75% { transform: translateY(-20px) rotate(3deg); }
+            100% { transform: translateY(0) rotate(0deg); }
+        }
+        
+        .egg {
+            position: absolute;
+            font-size: 2rem;
+            bottom: 0;
+            animation: eggBounce 2s infinite;
+            z-index: 1;
+        }
+        
+        @keyframes eggBounce {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(180deg); }
+        }
+        
+        /* Panic Messages */
+        .panic-messages {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin: 30px 0;
+        }
+        
+        .panic-message {
+            background: linear-gradient(145deg, #ffcdd2, #ef9a9a);
+            border-radius: 15px;
+            padding: 20px;
+            display: none;
+            animation: panic 0.5s;
+            border: 3px dashed #f44336;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .panic-message::before {
+            content: "!!!";
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            font-size: 5rem;
+            color: rgba(244, 67, 54, 0.2);
+            transform: rotate(45deg);
+        }
+        
+        @keyframes panic {
+            0% { transform: scale(0.5) rotate(-10deg); opacity: 0; }
+            70% { transform: scale(1.1) rotate(5deg); }
+            100% { transform: scale(1) rotate(0deg); opacity: 1; }
+        }
+        
+        .panic-title {
+            color: #d32f2f;
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        /* Achievements */
+        .achievements-container {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            padding: 25px;
+            margin: 30px 0;
+            border: 4px solid #ff9800;
+        }
+        
+        .achievements-title {
+            color: #e65100;
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .achievements-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+            gap: 15px;
+        }
+        
+        .achievement {
+            background: #f5f5f5;
+            border-radius: 10px;
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s ease;
+            border: 2px solid #ddd;
+        }
+        
+        .achievement.unlocked {
+            background: #fff8e1;
+            border-color: #ff9800;
+            box-shadow: 0 5px 15px rgba(255, 152, 0, 0.2);
+        }
+        
+        .achievement-icon {
+            font-size: 2rem;
+        }
+        
+        /* Leaderboard */
+        .leaderboard-container {
+            background: rgba(255, 248, 225, 0.9);
+            border-radius: 20px;
+            padding: 25px;
+            margin: 30px 0;
+            border: 4px solid #ff9800;
+        }
+        
+        .leaderboard-title {
+            color: #e65100;
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .leaderboard {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        .leaderboard th {
+            background: #ff9800;
+            color: white;
+            padding: 15px;
+            text-align: left;
+        }
+        
+        .leaderboard td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #ffcc80;
+        }
+        
+        .leaderboard tr:nth-child(even) {
+            background: rgba(255, 204, 128, 0.2);
+        }
+        
+        .leaderboard tr:hover {
+            background: rgba(255, 152, 0, 0.3);
+        }
+        
+        /* Controls */
+        .controls {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+        
+        .control-btn {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 15px;
+            background: linear-gradient(145deg, #4caf50, #2e7d32);
+            color: white;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 6px 0 #1b5e20, 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        .control-btn:hover {
+            transform: translateY(5px);
+            box-shadow: 0 1px 0 #1b5e20, 0 5px 10px rgba(0, 0, 0, 0.2);
+        }
+        
+        .control-btn.reset {
+            background: linear-gradient(145deg, #f44336, #d32f2f);
+            box-shadow: 0 6px 0 #b71c1c, 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        /* Instructions */
+        .instructions {
+            background-color: #fff8e1;
+            border-radius: 20px;
+            padding: 25px;
+            margin: 30px 0;
+            border-left: 8px solid #ff9800;
+            text-align: left;
+        }
+        
+        .instructions h3 {
+            color: #e65100;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.8rem;
+        }
+        
+        .instructions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .instruction-item {
+            background: rgba(255, 255, 255, 0.8);
+            padding: 20px;
+            border-radius: 15px;
+            border-top: 4px solid #ff9800;
+        }
+        
+        .instruction-item h4 {
+            color: #ff5722;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        /* Footer */
+        .footer {
+            margin-top: 30px;
+            color: #8d6e63;
+            font-size: 1rem;
+            text-align: center;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 15px;
+            width: 100%;
+            max-width: 1000px;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+            
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            h2 {
+                font-size: 1.8rem;
+            }
+            
+            .chicken-button {
+                padding: 25px 40px;
+                font-size: 1.8rem;
+            }
+            
+            .game-modes, .controls {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .mode-btn, .control-btn {
+                width: 100%;
+                max-width: 300px;
+            }
+            
+            .stats-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .stats-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .powerups-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .achievements-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🐔 Ultimate Chicken Button Challenge</h1>
+        <h2>🐔 Chicken Button</h2>
+        <p class="subtitle">How long can you resist the panic? Test your willpower! 🐣</p>
+        
+        <!-- Game Modes -->
+        <div class="game-modes">
+            <button class="mode-btn active" id="mode-classic" onclick="setGameMode('classic')">
+                <div class="mode-icon">🏆</div>
+                Classic Mode
+                <div style="font-size: 0.9rem; font-weight: normal;">Resist as long as possible</div>
+            </button>
+            <button class="mode-btn" id="mode-timed" onclick="setGameMode('timed')">
+                <div class="mode-icon">⏱️</div>
+                Timed Challenge
+                <div style="font-size: 0.9rem; font-weight: normal;">60-second challenge</div>
+            </button>
+            <button class="mode-btn" id="mode-survival" onclick="setGameMode('survival')">
+                <div class="mode-icon">💀</div>
+                Survival Mode
+                <div style="font-size: 0.9rem; font-weight: normal;">Don't panic 10 times</div>
+            </button>
+        </div>
+        
+        <!-- Chicken Animation Area -->
+        <div class="chicken-animation" id="chickenAnimation">
+            <div class="chicken">🐔</div>
+            <!-- Eggs will be added dynamically -->
+        </div>
+        
+        <!-- Stats Container -->
+        <div class="stats-container">
+            <div class="stat-card">
+                <div class="stat-value" id="timeCounter">0s</div>
+                <div class="stat-label">Time Without Panicking</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="clickCounter">0</div>
+                <div class="stat-label">Times Panicked</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="scoreCounter">0</div>
+                <div class="stat-label">Total Score</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="streakCounter">0</div>
+                <div class="stat-label">Current Streak</div>
+            </div>
+        </div>
+        
+        <!-- Chicken Button -->
+        <div class="chicken-button-container">
+            <div class="button-glow"></div>
+            <button class="chicken-button" id="chickenButton">DON'T PANIC!</button>
+        </div>
+        
+        <!-- Power-ups -->
+        <div class="powerups-container">
+            <div class="powerups-title">
+                <i class="fas fa-bolt"></i> Power-ups
+            </div>
+            <div class="powerups-grid" id="powerupsGrid">
+                <!-- Power-ups will be added dynamically -->
+            </div>
+        </div>
+        
+        <!-- Panic Messages -->
+        <div class="panic-messages">
+            <div class="panic-message" id="panicMessage">
+                <h3 class="panic-title"><i class="fas fa-exclamation-triangle"></i> You panicked! You lose 😂</h3>
+                <p>The chickens are laughing at you! 🐔🐔🐔</p>
+                <p>Click the button again to panic some more!</p>
+            </div>
+            
+            <div class="panic-message" id="streakMessage">
+                <h3 class="panic-title"><i class="fas fa-fire"></i> Streak Bonus!</h3>
+                <p>You resisted for <span id="streakTime">0</span> seconds!</p>
+                <p>+<span id="streakBonus">0</span> bonus points!</p>
+            </div>
+        </div>
+        
+        <!-- Achievements -->
+        <div class="achievements-container">
+            <div class="achievements-title">
+                <i class="fas fa-trophy"></i> Achievements
+            </div>
+            <div class="achievements-grid" id="achievementsGrid">
+                <!-- Achievements will be added dynamically -->
+            </div>
+        </div>
+        
+        <!-- Leaderboard -->
+        <div class="leaderboard-container">
+            <div class="leaderboard-title">
+                <i class="fas fa-crown"></i> Chicken Champions
+            </div>
+            <table class="leaderboard" id="leaderboard">
+                <thead>
+                    <tr>
+                        <th>Rank</th>
+                        <th>Player</th>
+                        <th>Score</th>
+                        <th>Time</th>
+                        <th>Date</th>
+                    </tr>
+                </thead>
+                <tbody id="leaderboardBody">
+                    <!-- Leaderboard rows will be added dynamically -->
+                </tbody>
+            </table>
+        </div>
+        
+        <!-- Controls -->
+        <div class="controls">
+            <button class="control-btn" onclick="resetGame()">
+                <i class="fas fa-redo"></i> Reset Game
+            </button>
+            <button class="control-btn" onclick="shareScore()">
+                <i class="fas fa-share-alt"></i> Share Score
+            </button>
+            <button class="control-btn reset" onclick="resetAllData()">
+                <i class="fas fa-trash"></i> Reset All Data
+            </button>
+        </div>
+        
+        <!-- Instructions -->
+        <div class="instructions">
+            <h3><i class="fas fa-info-circle"></i> How to Play:</h3>
+            <p>The goal is simple: DON'T PANIC! The longer you resist clicking the chicken button, the higher your score.</p>
+            
+            <div class="instructions-grid">
+                <div class="instruction-item">
+                    <h4><i class="fas fa-gamepad"></i> Game Modes</h4>
+                    <ul>
+                        <li><strong>Classic:</strong> Resist as long as possible. Each second adds to your score.</li>
+                        <li><strong>Timed Challenge:</strong> Try to resist for 60 seconds. Bonus points for completing!</li>
+                        <li><strong>Survival Mode:</strong> Don't panic 10 times. Each panic resets your streak.</li>
+                    </ul>
+                </div>
+                
+                <div class="instruction-item">
+                    <h4><i class="fas fa-bolt"></i> Power-ups</h4>
+                    <ul>
+                        <li><strong>Double Time:</strong> Doubles points earned for 30 seconds.</li>
+                        <li><strong>Shield:</strong> Protects from one panic (costs 100 points).</li>
+                        <li><strong>Time Freeze:</strong> Freezes timer for 10 seconds.</li>
+                        <li><strong>Chicken Army:</strong> Summons chickens to distract you (costs 50 points).</li>
+                    </ul>
+                </div>
+                
+                <div class="instruction-item">
+                    <h4><i class="fas fa-trophy"></i> Scoring</h4>
+                    <ul>
+                        <li><strong>Base Score:</strong> 1 point per second</li>
+                        <li><strong>Streak Bonus:</strong> Bonus points for resisting long</li>
+                        <li><strong>Panic Penalty:</strong> -10 points per panic</li>
+                        <li><strong>Achievements:</strong> Unlock special rewards</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div style="margin-top: 20px; padding: 15px; background: #ffecb3; border-radius: 10px; text-align: center;">
+                <p style="font-weight: bold; color: #e65100;">
+                    <i class="fas fa-exclamation-circle"></i> Warning: This game may cause excessive clucking and uncontrollable laughter!
+                </p>
+            </div>
+        </div>
+    </div>
+    
+    <div class="footer">
+        <p>🐔 Ultimate Chicken Button Challenge &copy; 2023 | Warning: This button may cause excessive clucking and panic attacks!</p>
+        <p>Created with ❤️ and 🐔 by Chicken Lovers Worldwide</p>
+    </div>
+
+    <script>
+        // Game Variables
+        let gameMode = 'classic';
+        let panicCount = 0;
+        let score = 0;
+        let currentStreak = 0;
+        let maxStreak = 0;
+        let gameActive = true;
+        let gameStartTime = Date.now();
+        let lastPanicTime = Date.now();
+        let timerInterval;
+        let powerUps = {};
+        let achievements = {};
+        let leaderboard = [];
+        
+        // Game Constants
+        const GAME_MODES = {
+            classic: { name: 'Classic Mode', duration: null },
+            timed: { name: 'Timed Challenge', duration: 60 },
+            survival: { name: 'Survival Mode', target: 10 }
+        };
+        
+        const POWER_UPS = [
+            { id: 'doubleTime', name: 'Double Time', icon: '⏰', cost: 200, description: 'Double points for 30 seconds', active: false },
+            { id: 'shield', name: 'Shield', icon: '🛡️', cost: 100, description: 'Protects from one panic', active: false },
+            { id: 'timeFreeze', name: 'Time Freeze', icon: '❄️', cost: 150, description: 'Freezes timer for 10 seconds', active: false },
+            { id: 'chickenArmy', name: 'Chicken Army', icon: '🐔', cost: 50, description: 'Summons distracting chickens', active: false }
+        ];
+        
+        const ACHIEVEMENTS = [
+            { id: 'firstPanic', name: 'First Panic', icon: '😱', description: 'Panic for the first time', unlocked: false },
+            { id: 'streak5', name: 'Cool Head', icon: '😎', description: 'Resist for 5 seconds', unlocked: false },
+            { id: 'streak30', name: 'Zen Master', icon: '🧘', description: 'Resist for 30 seconds', unlocked: false },
+            { id: 'streak60', name: 'Unbreakable', icon: '💎', description: 'Resist for 60 seconds', unlocked: false },
+            { id: 'panic10', name: 'Panic King', icon: '👑', description: 'Panic 10 times', unlocked: false },
+            { id: 'score1000', name: 'Chicken Master', icon: '🏆', description: 'Score 1000 points', unlocked: false },
+            { id: 'noPanic60', name: 'Iron Will', icon: '🦾', description: 'No panic for 60 seconds', unlocked: false },
+            { id: 'buyPowerup', name: 'Power Spender', icon: '💰', description: 'Buy a power-up', unlocked: false }
+        ];
+        
+        // Initialize the game
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeGame();
+            loadGameData();
+            updateDisplay();
+            startTimer();
+            createEggs();
+            
+            // Add keyboard shortcut
+            document.addEventListener('keydown', function(e) {
+                if (e.code === 'Space' || e.code === 'Enter') {
+                    e.preventDefault();
+                    document.getElementById('chickenButton').click();
+                }
+            });
+            
+            console.log("🐔 Chicken Button Challenge loaded!");
+            console.log("Can you resist the panic?");
+        });
+        
+        // Initialize game elements
+        function initializeGame() {
+            // Initialize power-ups display
+            const powerupsGrid = document.getElementById('powerupsGrid');
+            powerupsGrid.innerHTML = '';
+            
+            POWER_UPS.forEach(powerup => {
+                const powerupElement = document.createElement('div');
+                powerupElement.className = 'powerup';
+                powerupElement.id = `powerup-${powerup.id}`;
+                powerupElement.onclick = () => activatePowerUp(powerup.id);
+                
+                powerupElement.innerHTML = `
+                    <div class="powerup-icon">${powerup.icon}</div>
+                    <div class="powerup-name">${powerup.name}</div>
+                    <div class="powerup-cost">${powerup.cost} points</div>
+                `;
+                
+                powerupsGrid.appendChild(powerupElement);
+                
+                // Initialize power-up state
+                powerUps[powerup.id] = { ...powerup };
+            });
+            
+            // Initialize achievements display
+            const achievementsGrid = document.getElementById('achievementsGrid');
+            achievementsGrid.innerHTML = '';
+            
+            ACHIEVEMENTS.forEach(achievement => {
+                const achievementElement = document.createElement('div');
+                achievementElement.className = 'achievement';
+                achievementElement.id = `achievement-${achievement.id}`;
+                
+                achievementElement.innerHTML = `
+                    <div class="achievement-icon">${achievement.icon}</div>
+                    <div style="font-size: 0.8rem; text-align: center;">${achievement.name}</div>
+                `;
+                
+                achievementsGrid.appendChild(achievementElement);
+                
+                // Initialize achievement state
+                achievements[achievement.id] = { ...achievement };
+            });
+            
+            // Initialize leaderboard with sample data
+            initializeLeaderboard();
+        }
+        
+        // Load saved game data
+        function loadGameData() {
+            // Try to load from localStorage
+            const savedData = localStorage.getItem('chickenButtonData');
+            if (savedData) {
+                try {
+                    const data = JSON.parse(savedData);
+                    panicCount = data.panicCount || 0;
+                    score = data.score || 0;
+                    maxStreak = data.maxStreak || 0;
+                    leaderboard = data.leaderboard || [];
+                    
+                    // Load achievements
+                    if (data.achievements) {
+                        Object.keys(data.achievements).forEach(id => {
+                            if (achievements[id]) {
+                                achievements[id].unlocked = data.achievements[id].unlocked;
+                                if (achievements[id].unlocked) {
+                                    document.getElementById(`achievement-${id}`).classList.add('unlocked');
+                                }
+                            }
+                        });
+                    }
+                    
+                    console.log("Game data loaded from storage!");
+                } catch (e) {
+                    console.log("Error loading game data, starting fresh");
+                }
+            }
+        }
+        
+        // Save game data
+        function saveGameData() {
+            const gameData = {
+                panicCount,
+                score,
+                maxStreak,
+                leaderboard,
+                achievements: Object.keys(achievements).reduce((acc, id) => {
+                    acc[id] = { unlocked: achievements[id].unlocked };
+                    return acc;
+                }, {})
+            };
+            
+            localStorage.setItem('chickenButtonData', JSON.stringify(gameData));
+        }
+        
+        // Set game mode
+        function setGameMode(mode) {
+            gameMode = mode;
+            
+            // Update UI
+            document.querySelectorAll('.mode-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            document.getElementById(`mode-${mode}`).classList.add('active');
+            
+            // Reset game for new mode
+            resetGame();
+            
+            playSound('click');
+        }
+        
+        // Start the game timer
+        function startTimer() {
+            clearInterval(timerInterval);
+            
+            timerInterval = setInterval(() => {
+                if (!gameActive) return;
+                
+                const currentTime = Date.now();
+                const elapsedSeconds = Math.floor((currentTime - lastPanicTime) / 1000);
+                const totalElapsed = Math.floor((currentTime - gameStartTime) / 1000);
+                
+                // Update time counter
+                document.getElementById('timeCounter').textContent = `${elapsedSeconds}s`;
+                
+                // Update score based on elapsed time
+                if (gameMode === 'classic' || gameMode === 'survival') {
+                    // Add 1 point per second in classic and survival modes
+                    score += 1;
+                } else if (gameMode === 'timed') {
+                    // In timed mode, check if time is up
+                    if (totalElapsed >= GAME_MODES.timed.duration) {
+                        completeTimedChallenge();
+                    }
+                }
+                
+                // Update streak
+                currentStreak = elapsedSeconds;
+                if (currentStreak > maxStreak) {
+                    maxStreak = currentStreak;
+                }
+                
+                // Check for streak achievements
+                checkStreakAchievements(currentStreak);
+                
+                // Update display
+                updateDisplay();
+                
+                // Check power-up expiration
+                checkPowerUpExpiration();
+                
+            }, 1000);
+        }
+        
+        // Handle chicken button click
+        document.getElementById('chickenButton').addEventListener('click', function() {
+            if (!gameActive) {
+                resetGame();
+                return;
+            }
+            
+            // Check if shield is active
+            if (powerUps.shield.active) {
+                // Use shield instead of panicking
+                powerUps.shield.active = false;
+                document.getElementById('powerup-shield').classList.remove('active');
+                showMessage("🛡️ Shield protected you from panic!");
+                playSound('shield');
+                return;
+            }
+            
+            // Handle panic
+            handlePanic();
+        });
+        
+        // Handle panic
+        function handlePanic() {
+            // Show panic message
+            const panicMessage = document.getElementById('panicMessage');
+            panicMessage.style.display = 'block';
+            
+            // Increment panic counter
+            panicCount++;
+            
+            // Calculate panic penalty
+            const panicPenalty = -10;
+            score += panicPenalty;
+            
+            // Reset streak
+            lastPanicTime = Date.now();
+            currentStreak = 0;
+            
+            // Show alert with stats
+            alert(`You panicked! You lose 😂\n\nPanic count: ${panicCount}\nScore penalty: ${panicPenalty} points`);
+            
+            // Create chicken explosion
+            createChickenExplosion();
+            
+            // Update display
+            updateDisplay();
+            
+            // Check achievements
+            checkAchievements();
+            
+            // Play panic sound
+            playSound('panic');
+            
+            // In survival mode, check if game over
+            if (gameMode === 'survival' && panicCount >= GAME_MODES.survival.target) {
+                gameOver();
+            }
+            
+            // Save game data
+            saveGameData();
+        }
+        
+        // Update all displays
+        function updateDisplay() {
+            // Update counters
+            document.getElementById('clickCounter').textContent = panicCount;
+            document.getElementById('scoreCounter').textContent = score;
+            document.getElementById('streakCounter').textContent = currentStreak;
+            
+            // Update streak message if applicable
+            if (currentStreak >= 5) {
+                const streakBonus = Math.floor(currentStreak / 5) * 5;
+                document.getElementById('streakTime').textContent = currentStreak;
+                document.getElementById('streakBonus').textContent = streakBonus;
+                
+                // Show streak message every 5 seconds
+                if (currentStreak % 5 === 0) {
+                    document.getElementById('streakMessage').style.display = 'block';
+                    setTimeout(() => {
+                        document.getElementById('streakMessage').style.display = 'none';
+                    }, 3000);
+                    
+                    // Add bonus points
+                    score += streakBonus;
+                }
+            }
+            
+            // Update power-up availability
+            updatePowerUpAvailability();
+            
+            // Update leaderboard
+            updateLeaderboard();
+        }
+        
+        // Activate a power-up
+        function activatePowerUp(powerUpId) {
+            const powerUp = powerUps[powerUpId];
+            
+            if (!powerUp || powerUp.active) return;
+            
+            // Check if player has enough points
+            if (score < powerUp.cost) {
+                showMessage(`Not enough points! Need ${powerUp.cost - score} more.`);
+                playSound('error');
+                return;
+            }
+            
+            // Deduct cost
+            score -= powerUp.cost;
+            
+            // Activate power-up
+            powerUp.active = true;
+            powerUp.activationTime = Date.now();
+            
+            // Update UI
+            document.getElementById(`powerup-${powerUpId}`).classList.add('active');
+            
+            // Apply power-up effect
+            applyPowerUpEffect(powerUpId);
+            
+            // Show message
+            showMessage(`${powerUp.icon} ${powerUp.name} activated!`);
+            
+            // Check achievement
+            if (!achievements.buyPowerup.unlocked) {
+                unlockAchievement('buyPowerup');
+            }
+            
+            // Play sound
+            playSound('powerup');
+            
+            // Update display
+            updateDisplay();
+        }
+        
+        // Apply power-up effect
+        function applyPowerUpEffect(powerUpId) {
+            switch(powerUpId) {
+                case 'doubleTime':
+                    // Double points for 30 seconds
+                    setTimeout(() => {
+                        powerUps.doubleTime.active = false;
+                        document.getElementById('powerup-doubleTime').classList.remove('active');
+                        showMessage("⏰ Double Time has expired!");
+                    }, 30000);
+                    break;
+                    
+                case 'shield':
+                    // Shield lasts until used
+                    break;
+                    
+                case 'timeFreeze':
+                    // Freeze timer for 10 seconds
+                    clearInterval(timerInterval);
+                    setTimeout(() => {
+                        if (gameActive) {
+                            startTimer();
+                        }
+                        powerUps.timeFreeze.active = false;
+                        document.getElementById('powerup-timeFreeze').classList.remove('active');
+                        showMessage("❄️ Time Freeze has ended!");
+                    }, 10000);
+                    break;
+                    
+                case 'chickenArmy':
+                    // Create chicken army
+                    createChickenArmy();
+                    setTimeout(() => {
+                        powerUps.chickenArmy.active = false;
+                        document.getElementById('powerup-chickenArmy').classList.remove('active');
+                    }, 15000);
+                    break;
+            }
+        }
+        
+        // Check power-up expiration
+        function checkPowerUpExpiration() {
+            // Currently handled in individual power-up timeouts
+        }
+        
+        // Update power-up availability based on score
+        function updatePowerUpAvailability() {
+            Object.keys(powerUps).forEach(id => {
+                const powerUp = powerUps[id];
+                const element = document.getElementById(`powerup-${id}`);
+                
+                if (score >= powerUp.cost && !powerUp.active) {
+                    element.style.opacity = '1';
+                    element.style.cursor = 'pointer';
+                } else if (powerUp.active) {
+                    element.style.opacity = '0.8';
+                    element.style.cursor = 'default';
+                } else {
+                    element.style.opacity = '0.5';
+                    element.style.cursor = 'not-allowed';
+                }
+            });
+        }
+        
+        // Create chicken explosion animation
+        function createChickenExplosion() {
+            const animationArea = document.getElementById('chickenAnimation');
+            animationArea.innerHTML = '';
+            
+            // Create 15 chickens
+            for (let i = 0; i < 15; i++) {
+                const chicken = document.createElement('div');
+                chicken.textContent = '🐔';
+                chicken.style.fontSize = '2.5rem';
+                chicken.style.position = 'absolute';
+                chicken.style.left = '50%';
+                chicken.style.top = '50%';
+                chicken.style.transform = 'translate(-50%, -50%)';
+                chicken.style.animation = `chickenExplode ${0.5 + Math.random() * 1}s forwards`;
+                
+                // Random direction and distance
+                const angle = Math.random() * Math.PI * 2;
+                const distance = 100 + Math.random() * 200;
+                const endX = Math.cos(angle) * distance;
+                const endY = Math.sin(angle) * distance;
+                
+                // Add keyframes for explosion
+                const style = document.createElement('style');
+                style.textContent = `
+                    @keyframes chickenExplode {
+                        0% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+                        100% { transform: translate(${endX}px, ${endY}px) scale(0.5); opacity: 0; }
+                    }
+                `;
+                document.head.appendChild(style);
+                
+                animationArea.appendChild(chicken);
+            }
+            
+            // Reset after animation
+            setTimeout(() => {
+                animationArea.innerHTML = '<div class="chicken">🐔</div>';
+                createEggs();
+            }, 1500);
+        }
+        
+        // Create chicken army
+        function createChickenArmy() {
+            const animationArea = document.getElementById('chickenAnimation');
+            
+            // Add marching chickens
+            for (let i = 0; i < 8; i++) {
+                const chicken = document.createElement('div');
+                chicken.textContent = '🐔';
+                chicken.style.fontSize = '3rem';
+                chicken.style.position = 'absolute';
+                chicken.style.bottom = '10px';
+                chicken.style.left = `${i * 12}%`;
+                chicken.style.animation = `chickenMarch ${1 + i * 0.2}s infinite linear`;
+                chicken.style.zIndex = '1';
+                
+                // Add marching animation
+                const style = document.createElement('style');
+                style.textContent = `
+                    @keyframes chickenMarch {
+                        0% { transform: translateY(0) rotate(0deg); }
+                        25% { transform: translateY(-10px) rotate(5deg); }
+                        50% { transform: translateY(0) rotate(0deg); }
+                        75% { transform: translateY(-10px) rotate(-5deg); }
+                        100% { transform: translateY(0) rotate(0deg); }
+                    }
+                `;
+                document.head.appendChild(style);
+                
+                animationArea.appendChild(chicken);
+            }
+            
+            // Remove after 15 seconds
+            setTimeout(() => {
+                const chickens = animationArea.querySelectorAll('div');
+                chickens.forEach(chicken => {
+                    if (chicken.textContent === '🐔' && !chicken.classList.contains('chicken')) {
+                        chicken.remove();
+                    }
+                });
+            }, 15000);
+        }
+        
+        // Create bouncing eggs
+        function createEggs() {
+            const animationArea = document.getElementById('chickenAnimation');
+            
+            // Create 3 bouncing eggs
+            for (let i = 0; i < 3; i++) {
+                const egg = document.createElement('div');
+                egg.className = 'egg';
+                egg.textContent = '🥚';
+                egg.style.left = `${20 + i * 30}%`;
+                egg.style.animationDelay = `${i * 0.5}s`;
+                animationArea.appendChild(egg);
+            }
+        }
+        
+        // Check and unlock achievements
+        function checkAchievements() {
+            // First panic achievement
+            if (panicCount >= 1 && !achievements.firstPanic.unlocked) {
+                unlockAchievement('firstPanic');
+            }
+            
+            // Panic 10 times achievement
+            if (panicCount >= 10 && !achievements.panic10.unlocked) {
+                unlockAchievement('panic10');
+            }
+            
+            // Score 1000 points achievement
+            if (score >= 1000 && !achievements.score1000.unlocked) {
+                unlockAchievement('score1000');
+            }
+            
+            // Save achievements
+            saveGameData();
+        }
+        
+        // Check streak achievements
+        function checkStreakAchievements(streak) {
+            if (streak >= 5 && !achievements.streak5.unlocked) {
+                unlockAchievement('streak5');
+            }
+            
+            if (streak >= 30 && !achievements.streak30.unlocked) {
+                unlockAchievement('streak30');
+            }
+            
+            if (streak >= 60 && !achievements.streak60.unlocked) {
+                unlockAchievement('streak60');
+            }
+            
+            // No panic for 60 seconds
+            if (streak >= 60 && !achievements.noPanic60.unlocked) {
+                unlockAchievement('noPanic60');
+            }
+        }
+        
+        // Unlock an achievement
+        function unlockAchievement(achievementId) {
+            if (achievements[achievementId] && !achievements[achievementId].unlocked) {
+                achievements[achievementId].unlocked = true;
+                
+                // Update UI
+                const achievementElement = document.getElementById(`achievement-${achievementId}`);
+                achievementElement.classList.add('unlocked');
+                
+                // Show notification
+                showAchievementNotification(achievements[achievementId]);
+                
+                // Play sound
+                playSound('achievement');
+            }
+        }
+        
+        // Show achievement notification
+        function showAchievementNotification(achievement) {
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background: linear-gradient(145deg, #fff8e1, #ffecb3);
+                padding: 20px;
+                border-radius: 15px;
+                box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+                z-index: 10000;
+                animation: slideInRight 0.5s ease;
+                border: 4px solid #ff9800;
+                max-width: 300px;
+                text-align: center;
+            `;
+            
+            notification.innerHTML = `
+                <div style="font-size: 3rem; margin-bottom: 10px;">${achievement.icon}</div>
+                <h3 style="color: #e65100; margin-bottom: 5px;">Achievement Unlocked!</h3>
+                <div style="font-weight: bold; margin-bottom: 5px; color: #5d4037;">${achievement.name}</div>
+                <div style="color: #8d6e63; font-size: 0.9rem;">${achievement.description}</div>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            // Auto-remove after 5 seconds
+            setTimeout(() => {
+                notification.style.animation = 'slideOutRight 0.5s ease';
+                setTimeout(() => {
+                    if (notification.parentElement) {
+                        notification.remove();
+                    }
+                }, 500);
+            }, 5000);
+            
+            // Add CSS for animations
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes slideInRight {
+                    from { transform: translateX(100%); opacity: 0; }
+                    to { transform: translateX(0); opacity: 1; }
+                }
+                @keyframes slideOutRight {
+                    from { transform: translateX(0); opacity: 1; }
+                    to { transform: translateX(100%); opacity: 0; }
+                }
+            `;
+            document.head.appendChild(style);
+        }
+        
+        // Initialize leaderboard
+        function initializeLeaderboard() {
+            // Try to load leaderboard from localStorage
+            const savedLeaderboard = localStorage.getItem('chickenLeaderboard');
+            if (savedLeaderboard) {
+                leaderboard = JSON.parse(savedLeaderboard);
+            } else {
+                // Create sample leaderboard entries
+                leaderboard = [
+                    { name: "Chicken Master", score: 1250, time: 89, date: "2023-10-15" },
+                    { name: "Clucky", score: 980, time: 72, date: "2023-10-14" },
+                    { name: "Eggcellent", score: 750, time: 58, date: "2023-10-13" },
+                    { name: "Panic King", score: 620, time: 45, date: "2023-10-12" },
+                    { name: "Feathers", score: 500, time: 38, date: "2023-10-11" }
+                ];
+            }
+            
+            updateLeaderboard();
+        }
+        
+        // Update leaderboard display
+        function updateLeaderboard() {
+            const leaderboardBody = document.getElementById('leaderboardBody');
+            leaderboardBody.innerHTML = '';
+            
+            // Sort leaderboard by score (descending)
+            const sortedLeaderboard = [...leaderboard].sort((a, b) => b.score - a.score);
+            
+            // Display top 10 entries
+            sortedLeaderboard.slice(0, 10).forEach((entry, index) => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${index + 1}</td>
+                    <td>${entry.name}</td>
+                    <td>${entry.score}</td>
+                    <td>${entry.time}s</td>
+                    <td>${entry.date}</td>
+                `;
+                leaderboardBody.appendChild(row);
+            });
+        }
+        
+        // Add current score to leaderboard
+        function addToLeaderboard() {
+            const playerName = prompt("Enter your name for the leaderboard:", "Chicken Champion");
+            if (playerName) {
+                const entry = {
+                    name: playerName.substring(0, 20),
+                    score: score,
+                    time: currentStreak,
+                    date: new Date().toISOString().split('T')[0]
+                };
+                
+                leaderboard.push(entry);
+                
+                // Keep only top 20 entries
+                leaderboard.sort((a, b) => b.score - a.score);
+                if (leaderboard.length > 20) {
+                    leaderboard = leaderboard.slice(0, 20);
+                }
+                
+                // Save to localStorage
+                localStorage.setItem('chickenLeaderboard', JSON.stringify(leaderboard));
+                
+                // Update display
+                updateLeaderboard();
+                
+                showMessage(`🏆 Added to leaderboard as ${playerName}!`);
+            }
+        }
+        
+        // Complete timed challenge
+        function completeTimedChallenge() {
+            gameActive = false;
+            
+            // Calculate bonus
+            const timeBonus = 500;
+            score += timeBonus;
+            
+            // Show completion message
+            alert(`⏱️ Time's up! You completed the 60-second challenge!\n\nTime Bonus: +${timeBonus} points!\nTotal Score: ${score}`);
+            
+            // Add to leaderboard
+            addToLeaderboard();
+            
+            // Update display
+            updateDisplay();
+            
+            // Play victory sound
+            playSound('victory');
+        }
+        
+        // Game over for survival mode
+        function gameOver() {
+            gameActive = false;
+            
+            // Calculate survival bonus
+            const survivalBonus = 1000;
+            score += survivalBonus;
+            
+            // Show game over message
+            alert(`💀 Game Over! You panicked ${GAME_MODES.survival.target} times!\n\nSurvival Bonus: +${survivalBonus} points!\nFinal Score: ${score}`);
+            
+            // Add to leaderboard
+            addToLeaderboard();
+            
+            // Update display
+            updateDisplay();
+            
+            // Play game over sound
+            playSound('gameover');
+        }
+        
+        // Reset game
+        function resetGame() {
+            // Reset game state
+            gameActive = true;
+            gameStartTime = Date.now();
+            lastPanicTime = Date.now();
+            currentStreak = 0;
+            
+            // Reset power-ups
+            Object.keys(powerUps).forEach(id => {
+                powerUps[id].active = false;
+                document.getElementById(`powerup-${id}`).classList.remove('active');
+            });
+            
+            // Hide messages
+            document.getElementById('panicMessage').style.display = 'none';
+            document.getElementById('streakMessage').style.display = 'none';
+            
+            // Reset button text
+            document.getElementById('chickenButton').textContent = "DON'T PANIC!";
+            
+            // Start timer
+            startTimer();
+            
+            // Update display
+            updateDisplay();
+            
+            // Play reset sound
+            playSound('reset');
+        }
+        
+        // Reset all data
+        function resetAllData() {
+            if (confirm("Are you sure you want to reset ALL game data? This cannot be undone!")) {
+                // Reset game variables
+                panicCount = 0;
+                score = 0;
+                currentStreak = 0;
+                maxStreak = 0;
+                gameActive = true;
+                gameStartTime = Date.now();
+                lastPanicTime = Date.now();
+                
+                // Reset achievements
+                Object.keys(achievements).forEach(id => {
+                    achievements[id].unlocked = false;
+                    document.getElementById(`achievement-${id}`).classList.remove('unlocked');
+                });
+                
+                // Reset leaderboard
+                leaderboard = [];
+                localStorage.removeItem('chickenLeaderboard');
+                
+                // Reset game data
+                localStorage.removeItem('chickenButtonData');
+                
+                // Reset game
+                resetGame();
+                
+                // Show message
+                showMessage("All data has been reset!");
+                
+                // Play sound
+                playSound('reset');
+            }
+        }
+        
+        // Share score
+        function shareScore() {
+            const shareText = `I scored ${score} points in the Chicken Button Challenge! Can you beat my score? 🐔\n\nPlay at: ${window.location.href}`;
+            
+            if (navigator.share) {
+                navigator.share({
+                    title: 'Chicken Button Challenge',
+                    text: shareText,
+                    url: window.location.href
+                });
+            } else if (navigator.clipboard) {
+                navigator.clipboard.writeText(shareText)
+                    .then(() => {
+                        alert("Score copied to clipboard! Share it with your friends!");
+                    })
+                    .catch(() => {
+                        prompt("Copy this text to share your score:", shareText);
+                    });
+            } else {
+                prompt("Copy this text to share your score:", shareText);
+            }
+        }
+        
+        // Show message
+        function showMessage(message) {
+            const messageDiv = document.createElement('div');
+            messageDiv.style.cssText = `
+                position: fixed;
+                bottom: 20px;
+                left: 50%;
+                transform: translateX(-50%);
+                background: rgba(0, 0, 0, 0.8);
+                color: white;
+                padding: 15px 25px;
+                border-radius: 10px;
+                z-index: 10000;
+                animation: fadeInUp 0.5s ease;
+                max-width: 80%;
+                text-align: center;
+            `;
+            messageDiv.textContent = message;
+            document.body.appendChild(messageDiv);
+            
+            setTimeout(() => {
+                messageDiv.style.animation = 'fadeOutDown 0.5s ease';
+                setTimeout(() => {
+                    if (messageDiv.parentElement) {
+                        messageDiv.remove();
+                    }
+                }, 500);
+            }, 3000);
+            
+            // Add CSS for animations
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes fadeInUp {
+                    from { transform: translateX(-50%) translateY(100%); opacity: 0; }
+                    to { transform: translateX(-50%) translateY(0); opacity: 1; }
+                }
+                @keyframes fadeOutDown {
+                    from { transform: translateX(-50%) translateY(0); opacity: 1; }
+                    to { transform: translateX(-50%) translateY(100%); opacity: 0; }
+                }
+            `;
+            document.head.appendChild(style);
+        }
+        
+        // Play sound effect
+        function playSound(type) {
+            try {
+                const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                const oscillator = audioContext.createOscillator();
+                const gainNode = audioContext.createGain();
+                
+                oscillator.connect(gainNode);
+                gainNode.connect(audioContext.destination);
+                
+                let frequency = 800;
+                let duration = 0.3;
+                
+                switch(type) {
+                    case 'panic':
+                        frequency = 300;
+                        duration = 0.5;
+                        break;
+                    case 'click':
+                        frequency = 600;
+                        duration = 0.1;
+                        break;
+                    case 'powerup':
+                        frequency = 1000;
+                        duration = 0.5;
+                        break;
+                    case 'achievement':
+                        frequency = 1200;
+                        duration = 0.8;
+                        break;
+                    case 'shield':
+                        frequency = 800;
+                        duration = 0.3;
+                        break;
+                    case 'error':
+                        frequency = 200;
+                        duration = 0.3;
+                        break;
+                    case 'victory':
+                        // Play a victory tune
+                        playVictoryTune(audioContext);
+                        return;
+                    case 'gameover':
+                        frequency = 150;
+                        duration = 1.0;
+                        break;
+                    case 'reset':
+                        frequency = 500;
+                        duration = 0.4;
+                        break;
+                }
+                
+                oscillator.frequency.value = frequency;
+                oscillator.type = 'sine';
+                gainNode.gain.setValueAtTime(0.2, audioContext.currentTime);
+                gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + duration);
+                oscillator.start();
+                oscillator.stop(audioContext.currentTime + duration);
+            } catch (e) {
+                console.log("Audio not supported:", e);
+            }
+        }
+        
+        // Play victory tune
+        function playVictoryTune(audioContext) {
+            const notes = [523.25, 659.25, 783.99, 1046.50]; // C5, E5, G5, C6
+            let time = audioContext.currentTime;
+            
+            notes.forEach((note, index) => {
+                const oscillator = audioContext.createOscillator();
+                const gainNode = audioContext.createGain();
+                
+                oscillator.connect(gainNode);
+                gainNode.connect(audioContext.destination);
+                
+                oscillator.frequency.value = note;
+                oscillator.type = 'sine';
+                
+                gainNode.gain.setValueAtTime(0, time);
+                gainNode.gain.linearRampToValueAtTime(0.2, time + 0.1);
+                gainNode.gain.exponentialRampToValueAtTime(0.01, time + 0.3);
+                
+                oscillator.start(time);
+                oscillator.stop(time + 0.3);
+                
+                time += 0.2;
+            });
+        }
+        
+        // Save game data before leaving
+        window.addEventListener('beforeunload', function() {
+            saveGameData();
+        });
+    </script>
+</body>
+</html>

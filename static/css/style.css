@@ -1,0 +1,36 @@
+body{
+background: radial-gradient(circle at top, #0f2027, #203a43, #2c5364);
+min-height:100vh;
+font-family:'Poppins', sans-serif;
+overflow-x:hidden;
+}
+.floating{
+animation: float 3s ease-in-out infinite;
+}
+@keyframes float{
+0%{transform:translateY(0)}
+50%{transform:translateY(-20px)}
+100%{transform:translateY(0)}
+}
+.game-card{
+background:rgba(255,255,255,0.15);
+backdrop-filter: blur(15px);
+border-radius:25px;
+padding:30px;
+color:white;
+box-shadow:0 25px 50px rgba(0,0,0,0.5);
+animation: pop 0.8s ease;
+}
+@keyframes pop{
+from{transform:scale(0.8);opacity:0}
+to{transform:scale(1);opacity:1}
+}
+.move-btn{
+font-size:40px;
+border:none;
+background:transparent;
+transition:0.3s;
+}
+.move-btn:hover{
+transform:scale(1.4) rotate(10deg);
+}

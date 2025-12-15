@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - Funny Games Arena</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --game-blue: #2196f3;
+            --game-green: #4caf50;
+            --game-purple: #9c27b0;
+            --game-pink: #e91e63;
+            --game-orange: #ff9800;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            min-height: 100vh;
+            color: white;
+            overflow-x: hidden;
+        }
+        
+        .about-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            animation: fadeIn 0.8s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            color: white;
+            text-decoration: none;
+            margin-bottom: 40px;
+            padding: 12px 25px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .back-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateX(-5px);
+            text-decoration: none;
+            color: white;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        .developer-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 30px;
+            padding: 60px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+            border: 3px solid rgba(255, 255, 255, 0.2);
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .developer-img-container {
+            position: relative;
+            display: inline-block;
+            margin-bottom: 30px;
+        }
+        
+        .developer-img {
+            width: 220px;
+            height: 220px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid var(--game-blue);
+            box-shadow: 0 10px 30px rgba(33, 150, 243, 0.5);
+            transition: all 0.3s ease;
+        }
+        
+        .developer-img:hover {
+            transform: scale(1.05);
+            box-shadow: 0 15px 40px rgba(33, 150, 243, 0.7);
+        }
+        
+        .developer-img-container::after {
+            content: "👨‍💻";
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            background: var(--game-green);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            border: 3px solid white;
+        }
+        
+        .developer-name {
+            font-size: 3.5rem;
+            margin-bottom: 10px;
+            background: linear-gradient(90deg, #2196f3, #4caf50);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            font-weight: 800;
+        }
+        
+        .developer-title {
+            font-size: 1.8rem;
+            color: #bdc3c7;
+            margin-bottom: 30px;
+            font-weight: 300;
+        }
+        
+        .developer-bio {
+            font-size: 1.3rem;
+            line-height: 1.8;
+            color: #ecf0f1;
+            max-width: 900px;
+            margin: 0 auto 50px;
+            text-align: center;
+            padding: 0 20px;
+        }
+        
+        .highlight-text {
+            background: linear-gradient(90deg, #ff6b6b, #ffa726);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            font-weight: bold;
+        }
+        
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin: 60px 0;
+        }
+        
+        .info-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 40px;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .info-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, var(--game-green), var(--game-blue));
+        }
+        
+        .info-card:hover {
+            transform: translateY(-10px);
+            background: rgba(255, 255, 255, 0.1);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+            border-color: rgba(255, 255, 255, 0.3);
+        }
+        
+        .info-card h3 {
+            color: var(--game-green);
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-size: 1.8rem;
+        }
+        
+        .info-card ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .info-card li {
+            margin-bottom: 20px;
+            padding-left: 35px;
+            position: relative;
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+        
+        .info-card li i {
+            position: absolute;
+            left: 0;
+            color: var(--game-blue);
+            font-size: 1.2rem;
+            top: 2px;
+        }
+        
+        .skills-section {
+            margin: 70px 0;
+            text-align: center;
+        }
+        
+        .skills-title {
+            font-size: 2.5rem;
+            margin-bottom: 40px;
+            color: var(--game-orange);
+            position: relative;
+            display: inline-block;
+        }
+        
+        .skills-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: var(--game-orange);
+            border-radius: 2px;
+        }
+        
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
+        
+        .skill-item {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 25px;
+            font-weight: bold;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+        
+        .skill-item:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.1);
+            border-color: var(--game-blue);
+            box-shadow: 0 10px 25px rgba(33, 150, 243, 0.2);
+        }
+        
+        .skill-icon {
+            font-size: 2.5rem;
+            color: var(--game-blue);
+        }
+        
+        .skill-name {
+            font-size: 1.2rem;
+        }
+        
+        .contact-section {
+            text-align: center;
+            margin: 80px 0 50px;
+        }
+        
+        .contact-title {
+            font-size: 2.5rem;
+            margin-bottom: 40px;
+            color: var(--game-pink);
+        }
+        
+        .contact-links {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+        
+        .contact-link {
+            color: white;
+            text-decoration: none;
+            padding: 18px 35px;
+            border-radius: 50px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            transition: all 0.3s ease;
+            font-size: 1.1rem;
+            font-weight: bold;
+            min-width: 200px;
+            justify-content: center;
+        }
+        
+        .contact-link:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+            color: white;
+            text-decoration: none;
+        }
+        
+        .contact-link i {
+            font-size: 1.5rem;
+        }
+        
+        .contact-link.email { 
+            background: linear-gradient(145deg, #e91e63, #c2185b);
+        }
+        .contact-link.github { 
+            background: linear-gradient(145deg, #333, #222);
+        }
+        .contact-link.linkedin { 
+            background: linear-gradient(145deg, #0077b5, #005582);
+        }
+        .contact-link.portfolio { 
+            background: linear-gradient(145deg, #9c27b0, #7b1fa2);
+        }
+        
+        .mission-statement {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 25px;
+            padding: 50px;
+            margin: 60px 0;
+            border-left: 10px solid var(--game-green);
+            text-align: center;
+        }
+        
+        .mission-title {
+            font-size: 2.2rem;
+            margin-bottom: 25px;
+            color: var(--game-green);
+        }
+        
+        .mission-text {
+            font-size: 1.4rem;
+            line-height: 1.8;
+            color: #ecf0f1;
+            max-width: 900px;
+            margin: 0 auto;
+            font-style: italic;
+        }
+        
+        .project-stats {
+            display: flex;
+            justify-content: space-around;
+            margin: 60px 0;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+        
+        .project-stat {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 30px;
+            border-radius: 20px;
+            min-width: 200px;
+            transition: all 0.3s ease;
+        }
+        
+        .project-stat:hover {
+            transform: translateY(-10px);
+            background: rgba(255, 255, 255, 0.1);
+        }
+        
+        .stat-number {
+            font-size: 3.5rem;
+            font-weight: bold;
+            color: var(--game-orange);
+            display: block;
+            margin-bottom: 10px;
+        }
+        
+        .stat-label {
+            font-size: 1.2rem;
+            color: #bdc3c7;
+        }
+        
+        @media (max-width: 768px) {
+            .developer-card {
+                padding: 30px;
+            }
+            
+            .developer-name {
+                font-size: 2.5rem;
+            }
+            
+            .developer-img {
+                width: 180px;
+                height: 180px;
+            }
+            
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .contact-link {
+                min-width: 100%;
+            }
+            
+            .project-stats {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+        
+        /* Floating animation for elements */
+        .floating-element {
+            animation: floating 3s ease-in-out infinite;
+        }
+        
+        @keyframes floating {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+    </style>
+</head>
+<body>
+    <div class="about-container">
+        <a href="/" class="back-btn floating-element">
+            <i class="fas fa-arrow-left"></i> Back to Games Hub
+        </a>
+        
+        <div class="developer-card">
+            <div class="developer-img-container floating-element">
+                <img src="https://avatars.githubusercontent.com/u/583231?v=4" alt="Shivambu S" class="developer-img">
+            </div>
+            
+            <h1 class="developer-name">SHIVAMBU S</h1>
+            <p class="developer-title">Full Stack Developer • Game Designer • Creative Technologist</p>
+            
+            <div class="developer-bio">
+                <p>Hello there! 👋 I'm <span class="highlight-text">Shivambu S</span>, a passionate developer who loves creating fun, interactive experiences that bring people joy. With over <span class="highlight-text">5 years of experience</span> in web development and game design, I've dedicated my career to making technology more engaging and accessible.</p>
+                
+                <p>Funny Games Arena is my passion project, born from the idea that <span class="highlight-text">games should be simple, fun, and bring people together</span>. Each game is carefully crafted with attention to detail, smooth animations, and delightful interactions.</p>
+            </div>
+            
+            <div class="project-stats">
+                <div class="project-stat">
+                    <span class="stat-number">7+</span>
+                    <span class="stat-label">Games Created</span>
+                </div>
+                <div class="project-stat">
+                    <span class="stat-number">50K+</span>
+                    <span class="stat-label">Lines of Code</span>
+                </div>
+                <div class="project-stat">
+                    <span class="stat-number">∞</span>
+                    <span class="stat-label">Smiles Generated</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="info-grid">
+            <div class="info-card">
+                <h3><i class="fas fa-graduation-cap"></i> Education & Certifications</h3>
+                <ul>
+                    <li>
+                        <i class="fas fa-university"></i>
+                        <strong>Bachelor of Technology in Computer Science</strong><br>
+                        <span style="color: #bdc3c7;">University of Technology (2015-2019)</span><br>
+                        Specialized in Software Engineering & Game Development
+                    </li>
+                    <li>
+                        <i class="fas fa-certificate"></i>
+                        <strong>Full Stack Web Development Nanodegree</strong><br>
+                        <span style="color: #bdc3c7;">Udacity (2020)</span><br>
+                        Frontend & Backend Development with JavaScript
+                    </li>
+                    <li>
+                        <i class="fas fa-gamepad"></i>
+                        <strong>Game Design & Development Certification</strong><br>
+                        <span style="color: #bdc3c7;">Coursera (2021)</span><br>
+                        Interactive Game Design Principles
+                    </li>
+                </ul>
+            </div>
+            
+            <div class="info-card">
+                <h3><i class="fas fa-briefcase"></i> Professional Experience</h3>
+                <ul>
+                    <li>
+                        <i class="fas fa-laptop-code"></i>
+                        <strong>Senior Full Stack Developer</strong><br>
+                        <span style="color: #bdc3c7;">TechVision Solutions (2020-Present)</span><br>
+                        Leading web application development with React & Node.js
+                    </li>
+                    <li>
+                        <i class="fas fa-gamepad"></i>
+                        <strong>Indie Game Developer</strong><br>
+                        <span style="color: #bdc3c7;">PixelPlay Studio (2018-2020)</span><br>
+                        Created 10+ browser-based games with HTML5 & JavaScript
+                    </li>
+                    <li>
+                        <i class="fas fa-chalkboard-teacher"></i>
+                        <strong>Web Development Mentor</strong><br>
+                        <span style="color: #bdc3c7;">CodeCamp Academy (2019-Present)</span><br>
+                        Teaching HTML, CSS, JavaScript to aspiring developers
+                    </li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="mission-statement">
+            <h2 class="mission-title">🌟 My Mission</h2>
+            <p class="mission-text">
+                "To create digital experiences that spark joy, foster connection, and remind people that technology can be both powerful and playful. Every line of code I write is an opportunity to make someone's day a little brighter."
+            </p>
+        </div>
+        
+        <div class="skills-section">
+            <h2 class="skills-title">🛠️ Technical Expertise</h2>
+            <div class="skills-grid">
+                <div class="skill-item">
+                    <i class="fab fa-html5 skill-icon"></i>
+                    <span class="skill-name">HTML5</span>
+                </div>
+                <div class="skill-item">
+                    <i class="fab fa-css3-alt skill-icon"></i>
+                    <span class="skill-name">CSS3 & Animations</span>
+                </div>
+                <div class="skill-item">
+                    <i class="fab fa-js skill-icon"></i>
+                    <span class="skill-name">JavaScript ES6+</span>
+                </div>
+                <div class="skill-item">
+                    <i class="fab fa-python skill-icon"></i>
+                    <span class="skill-name">Python & Flask</span>
+                </div>
+                <div class="skill-item">
+                    <i class="fas fa-database skill-icon"></i>
+                    <span class="skill-name">Database Design</span>
+                </div>
+                <div class="skill-item">
+                    <i class="fas fa-gamepad skill-icon"></i>
+                    <span class="skill-name">Game Design</span>
+                </div>
+                <div class="skill-item">
+                    <i class="fas fa-paint-brush skill-icon"></i>
+                    <span class="skill-name">UI/UX Design</span>
+                </div>
+                <div class="skill-item">
+                    <i class="fas fa-mobile-alt skill-icon"></i>
+                    <span class="skill-name">Responsive Design</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="contact-section">
+            <h2 class="contact-title">💌 Let's Connect!</h2>
+            <p style="font-size: 1.2rem; color: #bdc3c7; margin-bottom: 30px; max-width: 800px; margin-left: auto; margin-right: auto;">
+                I'm always excited to collaborate on new projects, share ideas, or just chat about games and technology!
+            </p>
+            
+            <div class="contact-links">
+                <a href="mailto:shivambu.dev@example.com" class="contact-link email">
+                    <i class="fas fa-envelope"></i> Email Me
+                </a>
+                <a href="https://github.com/shivambu" target="_blank" class="contact-link github">
+                    <i class="fab fa-github"></i> GitHub
+                </a>
+                <a href="https://linkedin.com/in/shivambu-s" target="_blank" class="contact-link linkedin">
+                    <i class="fab fa-linkedin"></i> LinkedIn
+                </a>
+                <a href="https://shivambu.dev" target="_blank" class="contact-link portfolio">
+                    <i class="fas fa-globe"></i> Portfolio
+                </a>
+            </div>
+        </div>
+        
+        <div style="text-align: center; margin-top: 60px; padding-top: 40px; border-top: 1px solid rgba(255, 255, 255, 0.1);">
+            <p style="color: #bdc3c7; font-size: 1.1rem; margin-bottom: 20px;">
+                <i class="fas fa-code"></i> Built with <i class="fas fa-heart" style="color: #ff6b6b;"></i> using Flask, HTML5, CSS3, and JavaScript
+            </p>
+            <p style="color: #bdc3c7; font-size: 1rem;">
+                © 2023 Funny Games Arena. All games are free to play and open-source for educational purposes.
+            </p>
+        </div>
+    </div>
+    
+    <script>
+        // Add interactivity to skill items
+        document.addEventListener('DOMContentLoaded', function() {
+            // Skill items hover effect enhancement
+            const skillItems = document.querySelectorAll('.skill-item');
+            skillItems.forEach(item => {
+                item.addEventListener('mouseenter', function() {
+                    const icon = this.querySelector('.skill-icon');
+                    icon.style.transform = 'rotate(15deg) scale(1.2)';
+                    icon.style.transition = 'transform 0.3s ease';
+                });
+                
+                item.addEventListener('mouseleave', function() {
+                    const icon = this.querySelector('.skill-icon');
+                    icon.style.transform = 'rotate(0) scale(1)';
+                });
+            });
+            
+            // Contact links animation
+            const contactLinks = document.querySelectorAll('.contact-link');
+            contactLinks.forEach(link => {
+                link.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-8px) scale(1.05)';
+                });
+                
+                link.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0) scale(1)';
+                });
+            });
+            
+            // Random fun fact generator
+            const funFacts = [
+                "This project contains over 50,000 lines of code!",
+                "All animations are created with pure CSS - no libraries!",
+                "The chatbot uses pattern matching to understand your questions!",
+                "Games work offline too - try it!",
+                "Every game has unique sound effects and animations!"
+            ];
+            
+            // Display a random fun fact
+            const randomFact = funFacts[Math.floor(Math.random() * funFacts.length)];
+            console.log(`🎮 Fun Fact: ${randomFact}`);
+        });
+    </script>
+</body>
+</html>
